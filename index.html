@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rowan — Portfolio | UI Design &amp; Unreal Engine</title>
+  <meta name="description" content="Rowan 个人作品集：3 套高保真移动端 UI 设计作品与 Unreal Engine 5 实时场景《遗弃之境》。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 背景柔和环境极光层（克制的 Linear / Apple 玻璃光晕） -->
+  <div class="ambient-bg no-print" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- 顶部悬浮磨砂玻璃导航 -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="nav-pill">
+        <a href="#top" class="brand" aria-label="返回顶部">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name" id="nav-brand-name">ROWAN</span>
+          <span class="brand-meta" id="nav-brand-edition">PORTFOLIO 2026</span>
+        </a>
+
+        <nav class="main-nav" aria-label="主导航">
+          <a href="#works" class="nav-link">作品 <span class="nav-badge">04</span></a>
+          <a href="#about" class="nav-link">能力与经历</a>
+          <a href="#contact" class="nav-link">联系</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn-glass" id="theme-toggle-btn" title="切换深色 / 浅色模式" aria-label="切换深色浅色主题">
+            <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+            <span class="btn-label" id="theme-label">浅色</span>
+          </button>
+          <button type="button" class="btn-primary" id="export-pdf-btn">
+            <span>导出 PDF</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main id="top" class="screen-only">
+    <!-- Hero Bento Matrix -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-bento">
+          <!-- 左主卡：个人宣言与定位（8 列） -->
+          <div class="bento-card hero-main-card">
+            <div class="hero-top-row">
+              <span class="glass-pill" id="hero-badge">UI DESIGN × UNREAL ENGINE 5</span>
+              <span class="status-pill" id="hero-availability">
+                <span class="live-dot"></span>
+                <span>Open to Opportunities</span>
+              </span>
+            </div>
+
+            <div class="hero-copy">
+              <h1 class="hero-title" id="hero-title"></h1>
+              <p class="hero-role" id="hero-role"></p>
+              <p class="hero-subtitle" id="hero-subtitle"></p>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#works" class="btn-primary btn-lg">
+                <span>探索精选作品</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <button type="button" class="btn-glass btn-lg" id="jump-ue-btn">
+                <span>进入《遗弃之境》UE5</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 右侧双叠卡（4 列） -->
+          <div class="hero-side-stack">
+            <!-- 统计与工具栈卡 -->
+            <div class="bento-card hero-stats-card">
+              <div class="card-kicker">
+                <span class="mono-label">OVERVIEW</span>
+                <span class="mono-label muted">3 UI + 1 UE5</span>
+              </div>
+              <div class="stats-row" id="hero-stats"></div>
+              <div class="tool-cloud" id="hero-tools"></div>
+            </div>
+
+            <!-- UE5《遗弃之境》快捷聚焦卡 -->
+            <button type="button" class="bento-card hero-ue-card" data-open-project="ue-01">
+              <div class="hero-ue-bg">
+                <img src="assets/ue-01/keyart.jpg" alt="遗弃之境 Unreal Engine 5.8 实机渲染预览" />
+              </div>
+              <div class="hero-ue-overlay">
+                <span class="mono-label ue-kicker">04 / UNREAL ENGINE 5.8</span>
+                <div class="hero-ue-bottom">
+                  <div>
+                    <div class="hero-ue-title">遗弃之境</div>
+                    <div class="hero-ue-sub">Forsaken Realm · 12 栋可探索室内 · 60 FPS</div>
+                  </div>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 个作品快速 Bento 索引条 -->
+        <div class="quick-bento-strip" id="quick-index" aria-label="作品快速索引"></div>
+      </div>
+    </section>
+
+    <!-- 精选作品区 -->
+    <section id="works" class="works section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="mono-label">01 / SELECTED WORKS</span>
+            <h2 class="section-heading">精选作品</h2>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="segmented-control" role="tablist" aria-label="按类别筛选作品">
+              <button type="button" class="seg-btn is-active" data-filter="all" role="tab" aria-selected="true">
+                全部 <span class="count">04</span>
+              </button>
+              <button type="button" class="seg-btn" data-filter="ui" role="tab" aria-selected="false">
+                UI 设计 <span class="count">03</span>
+              </button>
+              <button type="button" class="seg-btn" data-filter="ue" role="tab" aria-selected="false">
+                Unreal Engine <span class="count">01</span>
+              </button>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="视图切换">
+              <button type="button" class="view-btn seg-btn is-active" data-view="bento">Bento</button>
+              <button type="button" class="view-btn seg-btn" data-view="index">列表</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 画册网格 -->
+        <div id="works-bento" class="works-bento"></div>
+
+        <!-- 列表索引视图（悬停预览） -->
+        <div id="works-index" class="works-index is-hidden">
+          <div class="bento-card index-list-card" id="index-table"></div>
+          <aside class="bento-card index-preview-card" aria-live="polite">
+            <div class="index-preview-frame">
+              <img id="index-preview-img" src="" alt="作品预览" />
+            </div>
+            <div class="index-preview-meta">
+              <span class="mono-label" id="index-preview-cat"></span>
+              <h3 id="index-preview-title"></h3>
+              <p id="index-preview-caption"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 能力与经历（Bento 布局） -->
+    <section id="about" class="about section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="mono-label">02 / CAPABILITIES &amp; PRACTICE</span>
+            <h2 class="section-heading">设计观与专业能力</h2>
+          </div>
+        </div>
+
+        <div class="about-bento">
+          <div class="bento-card statement-card">
+            <span class="mono-label">DESIGN PHILOSOPHY</span>
+            <blockquote class="statement-quote" id="profile-statement"></blockquote>
+          </div>
+
+          <div class="capabilities-bento" id="capabilities-grid"></div>
+
+          <div class="bento-card experience-card">
+            <div class="card-kicker">
+              <span class="mono-label">EXPERIENCE / TIMELINE</span>
+              <span class="mono-label muted">2025 — 2026</span>
+            </div>
+            <div class="experience-list" id="experience-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系方式与页脚 -->
+    <section id="contact" class="contact section">
+      <div class="container">
+        <div class="bento-card contact-card">
+          <div class="contact-header">
+            <span class="mono-label">03 / GET IN TOUCH</span>
+            <h2 class="contact-heading">期待交流新的 UI 产品与 Unreal Engine 实时视觉项目。</h2>
+            <p class="contact-note" id="contact-note"></p>
+          </div>
+          <div class="contact-grid" id="contact-grid"></div>
+        </div>
+
+        <footer class="site-footer">
+          <span class="mono-label" id="footer-copy">© 2026 ROWAN.</span>
+          <div class="footer-links" id="footer-socials"></div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- 沉浸式项目详情毛玻璃阅读器 -->
+  <div id="case-modal" class="case-modal no-print" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="case-modal-title">
+    <div class="case-backdrop" data-close-modal></div>
+    <article class="case-sheet" tabindex="-1">
+      <header class="case-topbar">
+        <div class="case-topbar-left">
+          <button type="button" class="btn-glass btn-sm" data-close-modal>
+            <span aria-hidden="true">←</span> 返回
+          </button>
+          <span class="mono-label case-topbar-meta" id="case-topbar-meta"></span>
+        </div>
+        <div class="case-topbar-right">
+          <button type="button" class="btn-glass btn-sm" id="case-prev-btn" title="上一篇（键盘 ←）">← 上一篇</button>
+          <button type="button" class="btn-glass btn-sm" id="case-next-btn" title="下一篇（键盘 →）">下一篇 →</button>
+          <button type="button" class="case-close-btn" data-close-modal aria-label="关闭详情">✕</button>
+        </div>
+      </header>
+      <div class="case-body" id="case-body"></div>
+    </article>
+  </div>
+
+  <!-- 全屏高清图片灯箱 -->
+  <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图">✕ ESC</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- 轻量 Toast -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <!-- 印刷级 PDF 导出画册容器（打印时自动展开） -->
+  <section id="print-dossier" class="print-dossier" aria-hidden="true"></section>
+
+  <script src="portfolio-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
