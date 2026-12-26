@@ -92,10 +92,10 @@ window.PORTFOLIO_DATA = {
       themeTint: "#D9FF00",
       title: "回声频段 // ECHO: FREQUENCY",
       titleEn: "ECHO: FREQUENCY — 16:9 Urban Action RPG Game UI System & UE5 UMG Spec",
-      subtitle: "面向 PC 与主机 16:9 宽屏的二次元潮流都市动作 RPG 全套界面系统，涵盖 10 张 Penpot 终审画板、34 个母版组件、PC/Xbox/PS5 三端映射、UE5 UMG 切图规范与可在线试玩的 16:9 交互原型。",
+      subtitle: "面向 PC 与主机 16:9 宽屏的二次元潮流都市动作 RPG 全套界面系统，涵盖 11 张 Penpot 终审画板、34 个母版组件、PC/Xbox/PS5 三端映射、UE5 UMG 切图规范与可在线试玩的 16:9 交互原型。",
       year: "2026",
       role: "游戏 UI 设计 / 交互原型 / UE5 UMG 规范",
-      duration: "10 张 1920×1080 画板 · 34 组件母版",
+      duration: "11 张 1920×1080 画板 · 34 组件母版",
       platform: "PC / Console · 1920×1080 (16:9)",
       tools: ["Penpot", "Game UI", "UE5 UMG", "CommonUI", "Interactive Demo"],
       accentLabel: "URBAN ACTION RPG · PC & CONSOLE 16:9",
@@ -109,7 +109,7 @@ window.PORTFOLIO_DATA = {
       summary:
         "《回声频段 // ECHO: FREQUENCY》是一套面向 PC 与主机 16:9 宽屏的都市潮流二次元动作 RPG 游戏 UI 系统。作品从街头涂鸦机能与复古 CRT 视觉出发，以「暗底 ≥80%、高饱和撞色 <15%」的严格控色比例与「-10° 统一斜切 + 内部 0° 水平纠偏 + 硬描边双层错位阴影」的图形语法，构建出从街区据点大厅、实机战斗 HUD、特工养成、6 槽黑胶驱动盘到都市委托地图与 UE5 UMG 工程规范的完整闭环。",
       metrics: [
-        { value: "10 张画板", label: "涵盖 6 大核心 1920×1080 主屏、3 大关键动态状态与组件规范板" },
+        { value: "11 张画板", label: "涵盖 6 大核心 1920×1080 主屏、4 大关键动态状态与组件规范板" },
         { value: "13 Tokens", label: "Penpot 语义色板 + 34 个分级母版组件 + PC/Xbox/PS5 三端按键库" },
         { value: "≤25 DC", label: "配套 UE5 UMG 9-Slice 切图、M_UI_SkewBar 残影材质与 CommonUI 路由规范" }
       ],
@@ -124,7 +124,7 @@ window.PORTFOLIO_DATA = {
         highlights: [
           "13 项 Penpot Color Tokens 与 34 个规范母版（四态斜切按钮、S/A/B 稀有度框、三端键帽全集）",
           "战斗 HUD 四角收敛：3 人小队动态切人、Boss CR-09 双层残影血条与失衡槽、S 级连击评级与 3000dB 终结技充能环",
-          "完整关键状态设计：CHAIN ATTACK 0.15× 时停劈屏、19% 低血红框受击 + Xbox 映射切换、驱动盘替换与 4PC 破套装警示"
+          "完整关键状态设计：CHAIN ATTACK 0.15× 时停劈屏、19% 低血受击 + Xbox 切换、Boss 弱点锁敌与金光弹反预警、驱动盘 4PC 破套装警示"
         ]
       },
       ueSpecs: [
@@ -191,14 +191,20 @@ window.PORTFOLIO_DATA = {
           caption: "并排对比当前与目标驱动盘，清晰呈现攻击/暴击/暴伤红降绿升差值，并主动预警「替换后将失去电光朋克 4 件套（4PC→3PC）」。"
         },
         {
+          src: "assets/ui-04/state-d-boss-parry.jpg",
+          layout: "full",
+          title: "10 / State D — Boss CR-09 弱点锁敌、过载二阶段与金光弹反预警态",
+          caption: "二阶段 46,200 HP 过载血条叠加双肩低音炮青色干扰环、胸口 45° 菱形弱点准星（×1.8 CRIT）及标志性电光黄十字星金光弹反预警横条，层次错落零碰撞。"
+        },
+        {
           src: "assets/ui-04/00-uikit.jpg",
           layout: "full",
-          title: "10 / Design System & UE5 UMG 切图工程规范板",
+          title: "11 / Design System & UE5 UMG 切图工程规范板",
           caption: "汇总 13 个 Color Tokens 控比、四态斜切按钮层级、S/A/B 品质框、字阶与等宽数字规范、9-Slice 示意图及 PC/Xbox/PS5 映射矩阵。"
         }
       ],
       outcome:
-        "完成了从视觉定调、Penpot 令牌与 34 个母版组件沉淀、10 张 1920×1080 终审画板、UE5 UMG 切图与材质规格文档到 16:9 浏览器可试玩交互原型的端到端交付，全面补齐了作品集在 PC/主机游戏界面与实时引擎 UI 落地方向的专业拼图。"
+        "完成了从视觉定调、Penpot 令牌与 34 个母版组件沉淀、11 张 1920×1080 终审画板、UE5 UMG 切图与材质规格文档到 16:9 浏览器可试玩交互原型的端到端交付，全面补齐了作品集在 PC/主机游戏界面与实时引擎 UI 落地方向的专业拼图。"
     },
 
     {
