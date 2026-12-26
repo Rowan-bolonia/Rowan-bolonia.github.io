@@ -1689,6 +1689,108 @@ button {
   color: var(--ink-secondary);
 }
 
+/* 4-Pillar Structured Case Study Cards */
+.case-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 16px;
+}
+
+.story-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.story-prose {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+}
+
+.story-goals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-goals li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.goal-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  color: var(--ink-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.story-decisions-head {
+  margin-bottom: 14px;
+}
+
+.decision-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.decision-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.decision-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.decision-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.decision-card h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.decision-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+}
+
 .ui-spec-panel {
   padding: 22px;
   border-radius: var(--radius-lg);
@@ -2203,6 +2305,8 @@ button {
   .contact-grid,
   .case-meta-grid,
   .case-metrics,
+  .case-story-grid,
+  .decision-cards,
   .ui-spec-panel,
   .ue-spec-grid,
   .case-gallery {

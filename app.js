@@ -521,6 +521,67 @@
     `
       : "";
 
+    const hasStructuredCase = Array.isArray(proj.goals) && Array.isArray(proj.decisions);
+    const storySectionHtml = hasStructuredCase
+      ? `
+      <div class="case-section">
+        <div class="case-story-grid">
+          <div class="story-card">
+            <span class="mono-label">01 / 项目背景 · CONTEXT</span>
+            <p class="story-prose">${escapeHtml(proj.context)}</p>
+          </div>
+          <div class="story-card">
+            <span class="mono-label">02 / 项目目标 · OBJECTIVES</span>
+            <ol class="story-goals">
+              ${proj.goals
+                .map(
+                  (g, i) => `<li><span class="goal-idx">0${i + 1}</span><span>${escapeHtml(g)}</span></li>`
+                )
+                .join("")}
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-section">
+        <div class="story-decisions-head">
+          <span class="mono-label">03 / 行动决策 · KEY DESIGN DECISIONS</span>
+        </div>
+        <div class="decision-cards">
+          ${proj.decisions
+            .map(
+              (d, i) => `
+            <div class="decision-card">
+              <div class="decision-card-top">
+                <span class="decision-num">0${i + 1}</span>
+                <h4>${escapeHtml(d.title)}</h4>
+              </div>
+              <p>${escapeHtml(d.detail)}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+      : `
+      <div class="case-section">
+        <div class="case-two-col">
+          <div class="mono-label">01 / CONTEXT</div>
+          <p class="case-prose">${escapeHtml(proj.context)}</p>
+        </div>
+      </div>
+
+      <div class="case-section">
+        <div class="case-two-col">
+          <div class="mono-label">02 / APPROACH</div>
+          <p class="case-prose">${escapeHtml(proj.approach)}</p>
+        </div>
+      </div>
+    `;
+
+    const outcomeLabel = hasStructuredCase ? "04 / 项目结果 · OUTCOME" : "03 / OUTCOME";
+
     const galleryHtml =
       Array.isArray(proj.gallery) && proj.gallery.length
         ? `
@@ -590,19 +651,7 @@
 
       ${metricsHtml}
 
-      <div class="case-section">
-        <div class="case-two-col">
-          <div class="mono-label">01 / CONTEXT</div>
-          <p class="case-prose">${escapeHtml(proj.context)}</p>
-        </div>
-      </div>
-
-      <div class="case-section">
-        <div class="case-two-col">
-          <div class="mono-label">02 / APPROACH</div>
-          <p class="case-prose">${escapeHtml(proj.approach)}</p>
-        </div>
-      </div>
+      ${storySectionHtml}
 
       ${uiSpecHtml}
       ${ueSpecHtml}
@@ -610,7 +659,7 @@
 
       <div class="case-section">
         <div class="case-two-col">
-          <div class="mono-label">03 / OUTCOME</div>
+          <div class="mono-label">${outcomeLabel}</div>
           <p class="case-prose">${escapeHtml(proj.outcome)}</p>
         </div>
       </div>
@@ -742,11 +791,30 @@
 
           <div class="print-two-col">
             <div class="print-box">
-              <h4>CONTEXT &amp; APPROACH</h4>
-              <p style="margin: 0 0 2.5mm;">${escapeHtml(proj.context)}</p>
-              <p style="margin: 0;">${escapeHtml(proj.approach)}</p>
+              <h4>01 背景与目标 · CONTEXT &amp; GOALS</h4>
+              <p style="margin: 0 0 2mm;">${escapeHtml(proj.context)}</p>
+              ${
+                Array.isArray(proj.goals)
+                  ? proj.goals.map((g, i) => `<div style="margin-bottom: 1mm;"><strong>0${i + 1}.</strong> ${escapeHtml(g)}</div>`).join("")
+                  : `<p style="margin: 0;">${escapeHtml(proj.approach)}</p>`
+              }
             </div>
-            ${specHtml}
+            ${
+              Array.isArray(proj.decisions)
+                ? `
+              <div class="print-box">
+                <h4>03 行动决策与结果 · DECISIONS &amp; OUTCOME</h4>
+                ${proj.decisions
+                  .map(
+                    (d) =>
+                      `<div style="margin-bottom: 1.6mm;"><strong>${escapeHtml(d.title)}：</strong>${escapeHtml(d.detail)}</div>`
+                  )
+                  .join("")}
+                <div style="margin-top: 2mm; padding-top: 1.8mm; border-top: 1px solid #E5E7EB;"><strong>项目结果：</strong>${escapeHtml(proj.outcome)}</div>
+              </div>
+            `
+                : specHtml
+            }
           </div>
 
           ${
