@@ -198,10 +198,45 @@
            SCREEN 02: 实机战斗 HUD (COMBAT HUD)
            ================================================================== -->
       <section class="game-screen" id="screen-combat" data-screen-panel="combat">
-        <div class="screen-bg">
-          <img src="assets/combat-bg.jpg" alt="都市高架桥动作战斗实机画面" />
+        <div class="screen-bg combat-bg-stage" id="combat-bg-stage">
+          <img src="assets/combat-bg.jpg" alt="都市高架桥动作战斗实机画面" id="combat-bg-img" />
           <div class="combat-vignette"></div>
+          <div class="boss-overdrive-aura" id="boss-overdrive-aura" aria-hidden="true"></div>
+          <div class="time-dilation-tint" id="time-dilation-tint" aria-hidden="true"></div>
         </div>
+
+        <!-- Boss CR-09 实机交互热区（可直接点击胸口弱点、双肩低音炮或机甲本体打击 / 预警弹刀） -->
+        <div class="boss-interact-layer" id="boss-interact-layer">
+          <button type="button" class="boss-body-zone" id="boss-body-zone" title="点击攻击失谐机甲 CR-09 (普通斩击)">
+            <span class="sr-only">攻击失谐机甲 CR-09</span>
+          </button>
+
+          <button type="button" class="boss-hotspot is-pod" id="boss-pod-left" style="left: 42.3%; top: 35.5%;" data-boss-part="pod" title="点击干扰左肩低音炮（高额失衡 +14% DAZE）">
+            <span class="hotspot-ring"></span>
+            <span class="hotspot-tag">SONIC POD-L · +DAZE</span>
+          </button>
+
+          <button type="button" class="boss-hotspot is-pod" id="boss-pod-right" style="left: 57.5%; top: 34.5%;" data-boss-part="pod" title="点击干扰右肩低音炮（高额失衡 +14% DAZE）">
+            <span class="hotspot-ring"></span>
+            <span class="hotspot-tag">SONIC POD-R · +DAZE</span>
+          </button>
+
+          <button type="button" class="boss-hotspot is-core" id="boss-core-zone" style="left: 49.2%; top: 50.8%;" data-boss-part="core" title="点击直击猩红核心弱点（必暴击 ×1.8 DMG）">
+            <span class="core-reticle"></span>
+            <span class="hotspot-tag is-core">WEAKPOINT CORE · ×1.8 CRIT</span>
+          </button>
+
+          <!-- ZZZ 招牌十字星攻击预警闪光（金光弹刀 / 红光闪避） -->
+          <button type="button" class="boss-telegraph is-hidden" id="boss-telegraph" title="立即反击或按 SPACE 极限闪避！">
+            <span class="telegraph-star"></span>
+            <span class="telegraph-ring"></span>
+            <span class="telegraph-badge" id="boss-telegraph-text">⚡ 金光弹反 PARRY! [SPACE / 点此]</span>
+            <span class="telegraph-bar"><i id="boss-telegraph-fill"></i></span>
+          </button>
+        </div>
+
+        <!-- 实时斩击刀光 / 冲击波特效层 -->
+        <div class="vfx-layer" id="vfx-layer" aria-hidden="true"></div>
 
         <!-- 受击暗红脉冲层 + 浮动伤害数字舞台 -->
         <div class="damage-flash" id="damage-flash" aria-hidden="true"></div>
@@ -214,7 +249,7 @@
           <!-- 中上：Boss 血条与失衡条 (DAZE) -->
           <div class="hud-top-center">
             <div class="boss-header">
-              <span class="boss-tag">BOSS // LV.60</span>
+              <span class="boss-tag" id="boss-tag">BOSS // LV.60</span>
               <span class="boss-name" id="boss-name">失谐机甲 · CR-09「回声吞噬者」</span>
               <span class="boss-hp-num" id="boss-hp-text">82,400 / 100,000</span>
             </div>
@@ -227,6 +262,10 @@
                 <div class="daze-fill" id="boss-daze-fill" style="width: 68%;"></div>
               </div>
               <span class="daze-label">DAZE <strong id="boss-daze-text">68%</strong></span>
+            </div>
+            <div class="boss-status-row">
+              <span class="boss-phase-chip" id="boss-phase-chip">PHASE I · 点击机甲核心/双肩音箱可直接弱点打击</span>
+              <span class="boss-callout is-hidden" id="boss-callout"></span>
             </div>
           </div>
 
@@ -253,14 +292,15 @@
             </div>
           </div>
 
-          <!-- 左下：交互演示模拟器（方便面试官直接点测各种战斗 HUD 状态！） -->
+          <!-- 左下：交互演示模拟器（方便面试官直接点测各种战斗 HUD 与 Boss 互动状态！） -->
           <div class="hud-bottom-left">
             <div class="sim-bar">
-              <span class="sim-label">HUD INTERACTION TESTER</span>
+              <span class="sim-label">BOSS &amp; HUD INTERACTION TESTER · 可直接点击屏幕中央机甲弱点</span>
               <div class="sim-buttons">
-                <button type="button" class="sim-btn" id="sim-hit-btn">受击反馈测试</button>
+                <button type="button" class="sim-btn is-crimson" id="sim-telegraph-btn">触发 Boss 预警攻击</button>
+                <button type="button" class="sim-btn is-on" id="sim-ai-btn">Boss 自动进攻：开</button>
                 <button type="button" class="sim-btn is-volt" id="sim-chain-btn">触发连携技 (CHAIN)</button>
-                <button type="button" class="sim-btn" id="sim-reset-btn">重置战斗状态</button>
+                <button type="button" class="sim-btn" id="sim-reset-btn">重置战斗</button>
                 <button type="button" class="sim-btn" data-goto-screen="lobby">
                   <kbd class="keycap xs" data-bind-key="back">ESC</kbd> 返回大厅
                 </button>

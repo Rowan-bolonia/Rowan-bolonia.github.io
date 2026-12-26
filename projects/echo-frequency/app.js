@@ -19,6 +19,12 @@
     bossHp: 82400,
     bossMaxHp: 100000,
     bossDaze: 68,
+    bossPhase: 1, // 1 | 2 (Overdrive <50% HP)
+    bossStunnedUntil: 0,
+    bossAiEnabled: true,
+    telegraphType: null, // null | 'parry' | 'dodge'
+    telegraphTimer: null,
+    bossAiTimer: null,
     combo: 42,
     ultDb: 3000,
     chainOpen: false,
@@ -56,6 +62,17 @@
     fullscreenBtn: document.getElementById("fullscreen-btn"),
     gameToast: document.getElementById("game-toast"),
     // Combat
+    combatBgStage: document.getElementById("combat-bg-stage"),
+    bossOverdriveAura: document.getElementById("boss-overdrive-aura"),
+    timeDilationTint: document.getElementById("time-dilation-tint"),
+    bossTag: document.getElementById("boss-tag"),
+    bossPhaseChip: document.getElementById("boss-phase-chip"),
+    bossCallout: document.getElementById("boss-callout"),
+    bossTelegraph: document.getElementById("boss-telegraph"),
+    bossTelegraphText: document.getElementById("boss-telegraph-text"),
+    bossTelegraphFill: document.getElementById("boss-telegraph-fill"),
+    vfxLayer: document.getElementById("vfx-layer"),
+    simAiBtn: document.getElementById("sim-ai-btn"),
     hudSquad: document.getElementById("hud-squad"),
     bossHpFill: document.getElementById("boss-hp-fill"),
     bossHpGhost: document.getElementById("boss-hp-ghost"),
@@ -146,6 +163,24 @@
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
         osc.start(now);
         osc.stop(now + 0.3);
+      } else if (type === "telegraph") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(980, now);
+        osc.frequency.exponentialRampToValueAtTime(1960, now + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(1320, now + 0.18);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } else if (type === "parry") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(1240, now);
+        osc.frequency.exponentialRampToValueAtTime(2480, now + 0.06);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.26);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
       }
     } catch (_) {}
   }
@@ -194,6 +229,12 @@
       t.classList.toggle("is-active", t.dataset.screen === target);
     });
     updateKeyPrompts();
+    if (target === "combat") {
+      scheduleBossAi(3600);
+    } else {
+      clearBossTelegraph();
+      clearTimeout(state.bossAiTimer);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -280,6 +321,25 @@
     els.bossDazeFill.style.width = `${Math.min(100, state.bossDaze)}%`;
     els.bossDazeText.textContent = `${Math.min(100, Math.round(state.bossDaze))}%`;
 
+    const isStunned = Date.now() < state.bossStunnedUntil;
+    const isOverdrive = state.bossPhase === 2;
+    els.bossOverdriveAura.classList.toggle("is-active", isOverdrive && !isStunned);
+    els.combatBgStage.classList.toggle("is-boss-stunned", isStunned);
+
+    if (isStunned) {
+      els.bossTag.textContent = "STUNNED // ×1.5 DMG";
+      els.bossPhaseChip.className = "boss-phase-chip is-stunned";
+      els.bossPhaseChip.textContent = "⚡ CR-09 失衡瘫痪易伤中！全伤害 ×1.5 — 疯狂点击胸口核心输出";
+    } else if (isOverdrive) {
+      els.bossTag.textContent = "OVERDRIVE // PHASE II";
+      els.bossPhaseChip.className = "boss-phase-chip is-overdrive";
+      els.bossPhaseChip.textContent = "⚠ CR-09 声波核心过载！攻击频率加快 — 留意金光弹刀 / 红光闪避";
+    } else {
+      els.bossTag.textContent = "BOSS // LV.60";
+      els.bossPhaseChip.className = "boss-phase-chip";
+      els.bossPhaseChip.textContent = "PHASE I · 点击机甲胸口弱点 / 双肩低音炮直接精准打击";
+    }
+
     const r = getComboRank(state.combo);
     els.comboRank.textContent = r.rank;
     els.comboCount.textContent = state.combo;
@@ -292,60 +352,352 @@
     els.btnUlt.classList.toggle("is-ready", state.ultDb >= 3000);
   }
 
-  function spawnDamageNumber(val, isCrit) {
+  function spawnDamageNumber(val, isCrit, opts) {
     const el = document.createElement("div");
     el.className = `dmg-pop ${isCrit ? "is-crit" : ""}`;
-    el.textContent = isCrit ? `${val.toLocaleString()}!!` : val.toLocaleString();
-    el.style.left = `${720 + Math.random() * 440}px`;
-    el.style.top = `${320 + Math.random() * 220}px`;
+    const prefix = opts?.label ? `${opts.label} ` : "";
+    el.textContent = `${prefix}${val.toLocaleString()}${isCrit ? "!!" : ""}`;
+    const left = opts?.x ?? 760 + Math.random() * 380;
+    const top = opts?.y ?? 340 + Math.random() * 210;
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
     els.damageLayer.appendChild(el);
-    setTimeout(() => el.remove(), 840);
+    setTimeout(() => el.remove(), 860);
+  }
+
+  function spawnBossVfx(kind, x, y, color, calloutText) {
+    const cx = x ?? 945;
+    const cy = y ?? 548;
+    const col = color || combatSquad[state.activeAgentIdx].elementColor;
+
+    if (kind === "slash" || kind === "heavy") {
+      const count = kind === "heavy" ? 3 : 1;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("div");
+        s.className = "vfx-slash";
+        const ang = -36 + Math.random() * 72 + i * 24;
+        s.style.left = `${cx + (Math.random() - 0.5) * 90}px`;
+        s.style.top = `${cy + (Math.random() - 0.5) * 70}px`;
+        s.style.setProperty("--ang", `${ang}deg`);
+        s.style.setProperty("--vfx-color", col);
+        els.vfxLayer.appendChild(s);
+        setTimeout(() => s.remove(), 380);
+      }
+    }
+
+    if (kind === "ring" || kind === "heavy") {
+      const r = document.createElement("div");
+      r.className = "vfx-ring";
+      r.style.left = `${cx}px`;
+      r.style.top = `${cy}px`;
+      r.style.setProperty("--vfx-color", col);
+      els.vfxLayer.appendChild(r);
+      setTimeout(() => r.remove(), 520);
+    }
+
+    if (calloutText) {
+      const c = document.createElement("div");
+      c.className = "vfx-callout";
+      c.textContent = calloutText;
+      c.style.setProperty("--vfx-color", col);
+      els.vfxLayer.appendChild(c);
+      setTimeout(() => c.remove(), 980);
+    }
+  }
+
+  let bossCalloutTimer = null;
+  function showBossCallout(text) {
+    els.bossCallout.textContent = text;
+    els.bossCallout.classList.remove("is-hidden");
+    clearTimeout(bossCalloutTimer);
+    bossCalloutTimer = setTimeout(() => els.bossCallout.classList.add("is-hidden"), 2400);
+  }
+
+  function triggerBossHitReact(heavy) {
+    const cls = heavy ? "is-boss-heavy" : "is-boss-hit";
+    els.combatBgStage.classList.remove("is-boss-hit", "is-boss-heavy");
+    void els.combatBgStage.offsetWidth;
+    els.combatBgStage.classList.add(cls);
+    setTimeout(() => els.combatBgStage.classList.remove(cls), heavy ? 400 : 250);
+  }
+
+  function clearBossTelegraph() {
+    clearTimeout(state.telegraphTimer);
+    state.telegraphTimer = null;
+    state.telegraphType = null;
+    els.bossTelegraph.classList.add("is-hidden");
+    els.bossTelegraph.classList.remove("is-crimson");
+  }
+
+  function scheduleBossAi(delayMs) {
+    clearTimeout(state.bossAiTimer);
+    if (!state.bossAiEnabled || state.screen !== "combat" || state.chainOpen) return;
+    const baseDelay = state.bossPhase === 2 ? 4400 : 6200;
+    state.bossAiTimer = setTimeout(() => {
+      if (state.screen === "combat" && !state.chainOpen && !state.telegraphType && Date.now() >= state.bossStunnedUntil) {
+        startBossTelegraph();
+      } else {
+        scheduleBossAi(2500);
+      }
+    }, delayMs ?? baseDelay);
+  }
+
+  function startBossTelegraph(forcedType) {
+    if (state.screen !== "combat" || state.chainOpen) return;
+    clearBossTelegraph();
+    const type = forcedType || (Math.random() < 0.55 ? "parry" : "dodge");
+    const windowMs = type === "parry" ? 2400 : 2100;
+    state.telegraphType = type;
+
+    const hint = G.inputHints[state.inputMode];
+    els.bossTelegraph.classList.toggle("is-crimson", type === "dodge");
+    els.bossTelegraphText.textContent =
+      type === "parry"
+        ? `⚡ 金光弹反 PARRY! [${hint.dodge} / 切人 / 点此]`
+        : `⚠ 红光声波冲击! [${hint.dodge} 极限闪避]`;
+
+    els.bossTelegraph.classList.remove("is-hidden");
+    // Restart shrinking ring & bar animations
+    const ring = els.bossTelegraph.querySelector(".telegraph-ring");
+    if (ring) {
+      ring.style.animation = "none";
+      void ring.offsetWidth;
+      ring.style.animation = `telegraphShrink ${windowMs}ms linear forwards`;
+    }
+    els.bossTelegraphFill.style.transition = "none";
+    els.bossTelegraphFill.style.transform = "scaleX(1)";
+    void els.bossTelegraphFill.offsetWidth;
+    els.bossTelegraphFill.style.transition = `transform ${windowMs}ms linear`;
+    els.bossTelegraphFill.style.transform = "scaleX(0)";
+
+    playSfx("telegraph");
+    showBossCallout(type === "parry" ? "CR-09 蓄力重拳 — 金光弹刀窗口！" : "CR-09 低音炮轰鸣 — 准备闪避！");
+
+    state.telegraphTimer = setTimeout(() => {
+      if (state.telegraphType) {
+        executeBossAttackHit();
+      }
+    }, windowMs);
+  }
+
+  function executeBossAttackHit() {
+    const attackKind = state.telegraphType;
+    clearBossTelegraph();
+    playSfx("hit");
+    const active = combatSquad[state.activeAgentIdx];
+    const dmg = state.bossPhase === 2 ? 2280 : 1850;
+    active.liveHp = Math.max(960, active.liveHp - dmg);
+    state.combo = Math.max(0, state.combo - 8);
+
+    els.damageFlash.classList.remove("is-hit");
+    void els.damageFlash.offsetWidth;
+    els.damageFlash.classList.add("is-hit");
+
+    els.combatBgStage.classList.remove("is-player-slam");
+    void els.combatBgStage.offsetWidth;
+    els.combatBgStage.classList.add("is-player-slam");
+    setTimeout(() => els.combatBgStage.classList.remove("is-player-slam"), 380);
+
+    spawnBossVfx("ring", 945, 548, "#FF2A4B", attackKind === "parry" ? "GUARD BREAK!" : "SONIC SLAM!");
+    showBossCallout(`CR-09 命中 ${active.name} · -${dmg.toLocaleString()} HP`);
+    showToast(`⚠ 未能及时规避！${active.name} 受到重击 -${dmg.toLocaleString()} HP`);
+    renderCombatHud();
+    scheduleBossAi();
+  }
+
+  function resolveBossTelegraph(method) {
+    if (!state.telegraphType) return false;
+    const isParry = state.telegraphType === "parry";
+    clearBossTelegraph();
+
+    // Time dilation brief flash
+    els.timeDilationTint.classList.add("is-active");
+    setTimeout(() => els.timeDilationTint.classList.remove("is-active"), 520);
+
+    if (isParry) {
+      playSfx("parry");
+      if (method === "swap") {
+        // Already swapped in caller
+      }
+      const active = combatSquad[state.activeAgentIdx];
+      const dmg = Math.round(active.atk * 4.2);
+      state.bossHp = Math.max(0, state.bossHp - dmg);
+      state.bossDaze = Math.min(100, state.bossDaze + 26);
+      state.combo += 10;
+      state.ultDb = Math.min(3000, state.ultDb + 520);
+      combatSquad.forEach((c) => {
+        c.liveEnergy = Math.min(100, c.liveEnergy + 20);
+      });
+      triggerBossHitReact(true);
+      spawnBossVfx("heavy", 945, 548, "#D9FF00", "PERFECT PARRY !!");
+      spawnDamageNumber(dmg, true, { x: 870, y: 440, label: "弹刀反击" });
+      showBossCallout("CR-09 攻击被弹开！失衡度 +26%");
+      showToast(`⚡ 极限弹刀成功！反击 ${dmg.toLocaleString()} 伤害 + 26% 失衡`);
+    } else {
+      playSfx("slash");
+      const active = combatSquad[state.activeAgentIdx];
+      const dmg = Math.round(active.atk * 2.4);
+      state.bossHp = Math.max(0, state.bossHp - dmg);
+      state.bossDaze = Math.min(100, state.bossDaze + 12);
+      state.combo += 6;
+      active.liveEnergy = Math.min(100, active.liveEnergy + 28);
+      triggerBossHitReact(false);
+      spawnBossVfx("slash", 945, 548, "#00E5FF", "EXTREME EVADE !!");
+      spawnDamageNumber(dmg, true, { x: 900, y: 470, label: "闪避反击" });
+      showBossCallout("频率滞缓触发 — 完美规避声波冲击");
+      showToast(`⚡ 极限闪避触发「频率滞缓」！顺势反击 ${dmg.toLocaleString()}`);
+    }
+
+    checkBossPhaseAndChain();
+    renderCombatHud();
+    scheduleBossAi();
+    return true;
+  }
+
+  function checkBossPhaseAndChain() {
+    if (state.bossHp <= 0) {
+      state.bossHp = state.bossMaxHp;
+      state.bossPhase = 1;
+      state.bossStunnedUntil = 0;
+      spawnBossVfx("heavy", 945, 548, "#D9FF00", "STAGE BREAK !!");
+      showBossCallout("CR-09 装甲击破！已刷新下一波演练");
+      showToast("★ BOSS 阶段击破！已刷新新一轮 CR-09 演练目标");
+      return;
+    }
+
+    if (state.bossPhase === 1 && state.bossHp / state.bossMaxHp <= 0.5) {
+      state.bossPhase = 2;
+      playSfx("ult");
+      spawnBossVfx("ring", 945, 548, "#FF2A4B", "OVERDRIVE PHASE II !!");
+      showBossCallout("警告：CR-09 进入声波过载二阶段！");
+      showToast("⚠ CR-09 血量低于 50%，进入【声波过载二阶段】！");
+    }
+
+    if (state.bossDaze >= 100 && !state.chainOpen) {
+      clearBossTelegraph();
+      clearTimeout(state.bossAiTimer);
+      openChainAttack();
+    }
+  }
+
+  function hitBossPart(part, clientEvent) {
+    if (state.chainOpen) return;
+    if (state.telegraphType && part === "core") {
+      resolveBossTelegraph("core");
+      return;
+    }
+
+    const active = combatSquad[state.activeAgentIdx];
+    const stunMult = Date.now() < state.bossStunnedUntil ? 1.5 : 1;
+    let dmg = 0;
+    let dazeAdd = 0;
+    let isCrit = false;
+    let label = "";
+    let vx = 945;
+    let vy = 548;
+
+    if (part === "core") {
+      playSfx("slash");
+      isCrit = true;
+      dmg = Math.round(active.atk * 2.15 * stunMult * (0.94 + Math.random() * 0.14));
+      dazeAdd = 9;
+      label = "WEAK";
+      vx = 945;
+      vy = 548;
+      active.liveEnergy = Math.min(100, active.liveEnergy + 14);
+      state.ultDb = Math.min(3000, state.ultDb + 240);
+      state.combo += 4;
+      triggerBossHitReact(true);
+      spawnBossVfx("heavy", vx, vy, active.elementColor);
+      showBossCallout("核心弱点命中！×1.8 暴击伤害");
+    } else if (part === "pod") {
+      playSfx("slash");
+      isCrit = Math.random() < 0.7;
+      dmg = Math.round(active.atk * 1.35 * stunMult);
+      dazeAdd = 15;
+      label = "DAZE+";
+      vx = clientEvent?.target?.id === "boss-pod-left" ? 812 : 1104;
+      vy = 380;
+      active.liveEnergy = Math.min(100, active.liveEnergy + 16);
+      state.ultDb = Math.min(3000, state.ultDb + 220);
+      state.combo += 3;
+      triggerBossHitReact(false);
+      spawnBossVfx("ring", vx, vy, "#00E5FF");
+      showBossCallout("肩部低音炮受干扰！失衡积累 +15%");
+    } else {
+      triggerCombatAction("attack");
+      return;
+    }
+
+    state.bossHp = Math.max(0, state.bossHp - dmg);
+    state.bossDaze = Math.min(100, state.bossDaze + dazeAdd);
+    spawnDamageNumber(dmg, isCrit, { x: vx - 80, y: vy - 50, label });
+
+    els.comboPanel.classList.remove("is-bump");
+    void els.comboPanel.offsetWidth;
+    els.comboPanel.classList.add("is-bump");
+
+    checkBossPhaseAndChain();
+    renderCombatHud();
   }
 
   function triggerCombatAction(kind) {
     const active = combatSquad[state.activeAgentIdx];
+    const stunMult = Date.now() < state.bossStunnedUntil ? 1.5 : 1;
     let dmg = 0;
     let dazeAdd = 0;
     let isCrit = false;
 
+    if (kind === "dodge") {
+      if (resolveBossTelegraph("dodge")) return;
+      playSfx("slash");
+      state.combo += 1;
+      active.liveEnergy = Math.min(100, active.liveEnergy + 18);
+      els.timeDilationTint.classList.add("is-active");
+      setTimeout(() => els.timeDilationTint.classList.remove("is-active"), 260);
+      showToast("⚡ 极限闪避触发：频率滞缓 1.2s！");
+      renderCombatHud();
+      return;
+    }
+
     if (kind === "attack") {
       playSfx("click");
       isCrit = Math.random() < active.critRate / 100;
-      dmg = Math.round(active.atk * (isCrit ? 1.65 : 0.95) * (0.9 + Math.random() * 0.25));
+      dmg = Math.round(active.atk * (isCrit ? 1.65 : 0.95) * stunMult * (0.9 + Math.random() * 0.25));
       dazeAdd = 6;
       active.liveEnergy = Math.min(100, active.liveEnergy + 12);
       state.ultDb = Math.min(3000, state.ultDb + 180);
       state.combo += 3;
-    } else if (kind === "dodge") {
-      playSfx("slash");
-      state.combo += 1;
-      active.liveEnergy = Math.min(100, active.liveEnergy + 18);
-      showToast("⚡ 极限闪避触发：频率滞缓 1.2s！");
-      renderCombatHud();
-      return;
+      triggerBossHitReact(false);
+      spawnBossVfx("slash", 945 + (Math.random() - 0.5) * 180, 520 + (Math.random() - 0.5) * 120, active.elementColor);
     } else if (kind === "special") {
       if (active.liveEnergy < 45) {
-        showToast("声波能量不足（需 45 EN），请先普攻充能");
+        showToast("声波能量不足（需 45 EN），请先普攻或打击弱点充能");
         return;
       }
       playSfx("slash");
       active.liveEnergy -= 45;
       isCrit = true;
-      dmg = Math.round(active.atk * 3.4);
+      dmg = Math.round(active.atk * 3.4 * stunMult);
       dazeAdd = 22;
       state.ultDb = Math.min(3000, state.ultDb + 420);
       state.combo += 7;
+      triggerBossHitReact(true);
+      spawnBossVfx("heavy", 945, 540, active.elementColor);
     } else if (kind === "ult") {
       if (state.ultDb < 3000) {
         showToast(`终结技充能中 (${Math.round(state.ultDb)} / 3000 dB)`);
         return;
       }
+      clearBossTelegraph();
       playSfx("ult");
       state.ultDb = 0;
       isCrit = true;
-      dmg = Math.round(active.atk * 6.8);
+      dmg = Math.round(active.atk * 6.8 * stunMult);
       dazeAdd = 34;
       state.combo += 16;
+      triggerBossHitReact(true);
+      spawnBossVfx("heavy", 945, 540, "#FF2A4B", `${active.name} // ULTIMATE!`);
       showToast(`★ ${active.name} 释放终结技：超频断章！`);
     }
 
@@ -357,16 +709,8 @@
     void els.comboPanel.offsetWidth;
     els.comboPanel.classList.add("is-bump");
 
-    if (state.bossHp <= 0) {
-      state.bossHp = state.bossMaxHp;
-      showToast("BOSS 阶段击破！已刷新下一波演练目标");
-    }
-
+    checkBossPhaseAndChain();
     renderCombatHud();
-
-    if (state.bossDaze >= 100 && !state.chainOpen) {
-      openChainAttack();
-    }
   }
 
   function openChainAttack() {
@@ -404,10 +748,18 @@
       const dmg = 18500 + Math.round(Math.random() * 4200);
       state.bossHp = Math.max(4000, state.bossHp - dmg);
       state.combo += 12;
-      spawnDamageNumber(dmg, true);
-      showToast(`⚡ 连携爆发：${combatSquad[pickedIdx].name} 切入战场！`);
+      state.bossStunnedUntil = Date.now() + 4500;
+      triggerBossHitReact(true);
+      spawnBossVfx("heavy", 945, 540, combatSquad[pickedIdx].elementColor, "CHAIN BREAK !!");
+      spawnDamageNumber(dmg, true, { x: 850, y: 450, label: "连携爆发" });
+      showBossCallout("CR-09 失衡瘫痪 4.5s · 易伤 ×1.5！");
+      showToast(`⚡ 连携爆发：${combatSquad[pickedIdx].name} 切入！Boss 进入 4.5s 易伤瘫痪`);
+      setTimeout(() => {
+        if (state.screen === "combat") renderCombatHud();
+      }, 4600);
     }
     renderCombatHud();
+    scheduleBossAi(5200);
   }
 
   /* ------------------------------------------------------------------------
@@ -766,8 +1118,12 @@
 
       const swap = e.target.closest("[data-swap-idx]");
       if (swap) {
-        playSfx("slash");
         state.activeAgentIdx = Number(swap.dataset.swapIdx);
+        if (state.telegraphType === "parry") {
+          resolveBossTelegraph("swap");
+          return;
+        }
+        playSfx("slash");
         renderCombatHud();
         showToast(`切换主控特工 → ${combatSquad[state.activeAgentIdx].name}`);
         return;
@@ -892,24 +1248,40 @@
       }
     });
 
-    // Combat buttons
+    // Combat buttons & interactive Boss hitzones
     document.getElementById("btn-attack").addEventListener("click", () => triggerCombatAction("attack"));
     document.getElementById("btn-dodge").addEventListener("click", () => triggerCombatAction("dodge"));
     document.getElementById("btn-special").addEventListener("click", () => triggerCombatAction("special"));
     document.getElementById("btn-ult").addEventListener("click", () => triggerCombatAction("ult"));
 
-    document.getElementById("sim-hit-btn").addEventListener("click", () => {
-      playSfx("hit");
-      const active = combatSquad[state.activeAgentIdx];
-      active.liveHp = Math.max(1200, active.liveHp - 1850);
-      els.damageFlash.classList.remove("is-hit");
-      void els.damageFlash.offsetWidth;
-      els.damageFlash.classList.add("is-hit");
-      renderCombatHud();
-      showToast(`⚠ ${active.name} 受到重击 -1,850 HP（已触发残影血条与红屏反馈）`);
+    document.getElementById("boss-body-zone").addEventListener("click", (e) => hitBossPart("body", e));
+    document.getElementById("boss-core-zone").addEventListener("click", (e) => hitBossPart("core", e));
+    document.getElementById("boss-pod-left").addEventListener("click", (e) => hitBossPart("pod", e));
+    document.getElementById("boss-pod-right").addEventListener("click", (e) => hitBossPart("pod", e));
+    els.bossTelegraph.addEventListener("click", () => resolveBossTelegraph("click"));
+
+    document.getElementById("sim-telegraph-btn").addEventListener("click", () => {
+      startBossTelegraph();
+    });
+
+    els.simAiBtn.addEventListener("click", () => {
+      playSfx("click");
+      state.bossAiEnabled = !state.bossAiEnabled;
+      els.simAiBtn.textContent = state.bossAiEnabled ? "Boss 自动进攻：开" : "Boss 自动进攻：关";
+      els.simAiBtn.classList.toggle("is-on", state.bossAiEnabled);
+      if (state.bossAiEnabled) {
+        scheduleBossAi(2800);
+        showToast("已开启 CR-09 自动预警进攻");
+      } else {
+        clearBossTelegraph();
+        clearTimeout(state.bossAiTimer);
+        showToast("已暂停 CR-09 自动进攻（可手动点左侧按钮测试预警）");
+      }
     });
 
     document.getElementById("sim-chain-btn").addEventListener("click", () => {
+      clearBossTelegraph();
+      clearTimeout(state.bossAiTimer);
       state.bossDaze = 100;
       renderCombatHud();
       openChainAttack();
@@ -917,8 +1289,11 @@
 
     document.getElementById("sim-reset-btn").addEventListener("click", () => {
       playSfx("click");
+      clearBossTelegraph();
       state.bossHp = state.bossMaxHp;
       state.bossDaze = 45;
+      state.bossPhase = 1;
+      state.bossStunnedUntil = 0;
       state.combo = 12;
       state.ultDb = 3000;
       combatSquad.forEach((c) => {
@@ -926,6 +1301,7 @@
         c.liveEnergy = 85;
       });
       renderCombatHud();
+      scheduleBossAi(3500);
       showToast("已重置实机演练状态");
     });
 
@@ -994,7 +1370,14 @@
         if (k === "e") triggerCombatAction("special");
         if (k === "q") triggerCombatAction("ult");
         if (k === "1" || k === "2" || k === "3") {
-          state.activeAgentIdx = Number(k) - 1;
+          const nextIdx = Number(k) - 1;
+          if (nextIdx !== state.activeAgentIdx) {
+            state.activeAgentIdx = nextIdx;
+            if (state.telegraphType === "parry") {
+              resolveBossTelegraph("swap");
+              return;
+            }
+          }
           playSfx("slash");
           renderCombatHud();
         }
