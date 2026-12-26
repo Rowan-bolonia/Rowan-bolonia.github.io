@@ -315,7 +315,14 @@
           ${ueMiniSpecs}
 
           <div class="work-footer">
-            <span class="work-cta-text">查看完整案例 <span aria-hidden="true">→</span></span>
+            <div class="work-footer-actions">
+              <span class="work-cta-text">查看完整案例 <span aria-hidden="true">→</span></span>
+              ${
+                proj.liveDemo
+                  ? `<a class="demo-launch-pill" href="${escapeHtml(proj.liveDemo.url)}" target="_blank" rel="noopener noreferrer" data-stop-card>▶ ${escapeHtml(proj.liveDemo.label)} ↗</a>`
+                  : ""
+              }
+            </div>
             <span class="circle-arrow" style="${isUe ? "" : "background: var(--bg-subtle); border-color: var(--border-glass); color: var(--ink-primary);"}" aria-hidden="true">↗</span>
           </div>
         </div>
@@ -329,8 +336,13 @@
     const ueList = list.filter((p) => p.category === "ue");
 
     let bentoHtml = "";
-    if (uiList.length === 3) {
-      // 1 宽幅主推 + 2 并置双卡（经典现代 Bento 黄金节奏）
+    if (uiList.length === 4) {
+      // 旗舰 16:9 游戏 UI 宽幅 + 移动端旗舰宽幅 + 2 并置双卡（12 / 12 / 6+6 零落单对称节奏）
+      bentoHtml += buildBentoCard(uiList[0], "wide");
+      bentoHtml += buildBentoCard(uiList[1], "wide");
+      bentoHtml += buildBentoCard(uiList[2], "half");
+      bentoHtml += buildBentoCard(uiList[3], "half");
+    } else if (uiList.length === 3) {
       bentoHtml += buildBentoCard(uiList[0], "wide");
       bentoHtml += buildBentoCard(uiList[1], "half");
       bentoHtml += buildBentoCard(uiList[2], "half");
@@ -438,16 +450,17 @@
     `
         : "";
 
-    const ueSpecHtml = isUe
-      ? `
+    const ueSpecHtml =
+      Array.isArray(proj.ueSpecs) && proj.ueSpecs.length
+        ? `
       <div class="case-section">
         <div class="case-two-col">
-          <div class="mono-label">REAL-TIME PIPELINE</div>
+          <div class="mono-label">${isUe ? "REAL-TIME PIPELINE" : "UE5 UMG SPEC"}</div>
           <div>
             <div class="ue-spec-panel">
               <div class="ue-spec-head">
-                <span class="mono-label">UNREAL ENGINE 5 TECHNICAL SPECS</span>
-                <span class="mono-label">REAL-TIME</span>
+                <span class="mono-label">${isUe ? "UNREAL ENGINE 5 TECHNICAL SPECS" : "UNREAL ENGINE 5 UMG &amp; COMMONUI PIPELINE"}</span>
+                <span class="mono-label">${isUe ? "REAL-TIME" : "1920×1080 · 16:9"}</span>
               </div>
               <div class="ue-spec-grid">
                 ${(proj.ueSpecs || [])
@@ -488,6 +501,22 @@
             }
           </div>
         </div>
+      </div>
+    `
+        : "";
+
+    const liveDemoHtml = proj.liveDemo
+      ? `
+      <div class="case-demo-banner">
+        <div class="case-demo-copy">
+          <span class="mono-label" style="color: #D9FF00;">LIVE INTERACTIVE PROTOTYPE · PLAYABLE</span>
+          <div class="case-demo-title">${escapeHtml(proj.liveDemo.label)}</div>
+          <div class="case-demo-desc">${escapeHtml(proj.liveDemo.desc)}</div>
+        </div>
+        <a class="case-demo-btn" href="${escapeHtml(proj.liveDemo.url)}" target="_blank" rel="noopener noreferrer">
+          <span>▶ 立即在线试玩</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     `
       : "";
@@ -531,6 +560,8 @@
         <h2 class="case-title" id="case-modal-title">${escapeHtml(proj.title)}</h2>
         <p class="case-title-en">${escapeHtml(proj.titleEn)}</p>
         <p class="case-summary">${escapeHtml(proj.summary)}</p>
+
+        ${liveDemoHtml}
 
         <div class="case-meta-grid">
           <div class="meta-box">
@@ -628,11 +659,13 @@
      ------------------------------------------------------------------------ */
   function renderPrintDossier() {
     const p = data.profile;
+    const uiCount = String(data.projects.filter((x) => x.category === "ui").length).padStart(2, "0");
+    const ueCount = String(data.projects.filter((x) => x.category === "ue").length).padStart(2, "0");
     const coverHtml = `
       <div class="print-cover">
         <div class="print-cover-top">
           <span>${escapeHtml(p.name.toUpperCase())} — ${escapeHtml(p.edition)}</span>
-          <span>03 UI DESIGN · 01 UNREAL ENGINE</span>
+          <span>${uiCount} UI DESIGN · ${ueCount} UNREAL ENGINE</span>
         </div>
 
         <div class="print-cover-main">
@@ -823,6 +856,10 @@
 
     // 全局点击委派
     document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-stop-card]")) {
+        return;
+      }
+
       const openTrigger = e.target.closest("[data-open-project]");
       if (openTrigger) {
         openProjectModal(openTrigger.dataset.openProject);

@@ -1,8 +1,7 @@
 /**
- * Rowan 个人作品集核心数据配置（3 个真实 Penpot UI 项目 + Unreal Engine《遗弃之境》）
+ * Rowan 个人作品集核心数据配置（4 个真实 Penpot UI 项目 + Unreal Engine《遗弃之境》）
  * ==============================================================================
  * 所有项目图文、截图路径与个人资料均集中在此文件。
- * 后续若需补充《遗弃之境》实机截图或录屏视频，只需将文件放入 assets/ue-01/ 并修改下方对应路径。
  */
 
 window.PORTFOLIO_DATA = {
@@ -20,22 +19,22 @@ window.PORTFOLIO_DATA = {
       "以光影重塑空间。"
     ],
     heroSubtitle:
-      "专注于高完整度移动产品界面设计（UI）与虚幻引擎实时场景创作（Unreal Engine）。收录 3 套系统化高保真 UI 作品与 1 部 UE5 实时渲染项目《遗弃之境》。",
+      "专注于游戏界面设计（Game UI）、高完整度移动产品界面（Mobile UI）与虚幻引擎实时场景创作（Unreal Engine）。收录 4 套系统化高保真 UI 作品与 1 部 UE5.8 实时渲染项目《遗弃之境》。",
     statement:
-      "好的数字作品既要经得起一像素一间距的近距离审视，也要在第一秒就传递出清晰的情绪与空间呼吸感。无论是贴近日常生活的移动应用，还是沉浸感拉满的虚幻引擎世界，本质都是对秩序、光影与人机体验的持续打磨。",
+      "好的数字作品既要经得起一像素一间距的近距离审视，也要在第一秒就传递出清晰的情绪与空间呼吸感。无论是高张力的 16:9 动作游戏 HUD、贴近日常生活的移动应用，还是沉浸感拉满的虚幻引擎世界，本质都是对秩序、光影与人机体验的持续打磨。",
     stats: [
-      { value: "03", label: "高保真 UI 完整作品" },
+      { value: "04", label: "高保真 UI 完整作品" },
       { value: "01", label: "UE5 实时渲染项目" },
-      { value: "40+", label: "沉淀核心交互界面" }
+      { value: "50+", label: "沉淀核心交互界面" }
     ],
-    toolStack: ["Penpot", "Figma", "Unreal Engine 5.8", "Hardware Lumen", "Path Tracer", "Blender 5.3", "Design System"],
+    toolStack: ["Penpot", "Figma", "Unreal Engine 5.8", "UE5 UMG / CommonUI", "Hardware Lumen", "Path Tracer", "Blender 5.3", "Design System"],
     capabilities: [
       {
         index: "01",
         tag: "INTERFACE",
-        title: "移动端 UI 与设计系统",
-        desc: "覆盖从品牌视觉定调、信息架构梳理到全流程状态变体与弹层规范的完整落地能力。",
-        items: ["移动端高保真原型与多状态覆盖", "Design Token 与组件规范搭建", "复杂生活/交易场景的信息降噪", "清晰克制的数据可视化与排版层次"]
+        title: "游戏 UI & 移动端设计系统",
+        desc: "覆盖 16:9 主机/PC 动作游戏 HUD、UE5 UMG 切图落地与多赛道移动产品全流程高保真界面设计。",
+        items: ["16:9 游戏 HUD 安全区、斜切视觉语言与多状态反馈", "UE5 UMG 9-Slice 切图规范与 CommonUI 键鼠/手柄映射", "Design Token、母版组件库与复杂交易/生活场景降噪", "高完整度可交互 Web 原型与清晰克制的数据可视化"]
       },
       {
         index: "02",
@@ -57,7 +56,7 @@ window.PORTFOLIO_DATA = {
         period: "2025 — 2026",
         role: "独立 UI 设计师 & Unreal Engine 创作者",
         org: "Personal Studio · Selected Works",
-        summary: "独立完成《宠物日常管理手册》《鲜采优选》《轻燃》三套全流程高保真移动端 UI 设计，并基于 Unreal Engine 5 推进实时渲染场景作品《遗弃之境》。"
+        summary: "独立完成《回声频段 // ECHO: FREQUENCY》16:9 都市动作 RPG 游戏 UI 与《宠物日常管理手册》《鲜采优选》《轻燃》共四套高保真 UI 设计，并基于 Unreal Engine 5.8 打造实时渲染场景作品《遗弃之境》V3.9。"
       },
       {
         period: "2025 — 2026",
@@ -80,12 +79,131 @@ window.PORTFOLIO_DATA = {
   },
 
   /**
-   * 作品清单：3 个真实 Penpot UI 作品 + 1 个 Unreal Engine 作品《遗弃之境》
+   * 作品清单：4 个真实 Penpot UI 作品（1 套 16:9 游戏 UI + 3 套移动产品 UI）+ 1 个 Unreal Engine 作品《遗弃之境》
    */
   projects: [
     {
-      id: "ui-01",
+      id: "ui-04",
       number: "01",
+      category: "ui",
+      categoryLabel: "GAME UI",
+      categoryZh: "16:9 都市潮流动作 RPG 游戏 UI",
+      isPlaceholder: false,
+      themeTint: "#D9FF00",
+      title: "回声频段 // ECHO: FREQUENCY",
+      titleEn: "ECHO: FREQUENCY — 16:9 Urban Action RPG Game UI System & UE5 UMG Spec",
+      subtitle: "面向 PC 与主机 16:9 宽屏的二次元潮流都市动作 RPG 全套界面系统，涵盖 10 张 Penpot 终审画板、34 个母版组件、PC/Xbox/PS5 三端映射、UE5 UMG 切图规范与可在线试玩的 16:9 交互原型。",
+      year: "2026",
+      role: "游戏 UI 设计 / 交互原型 / UE5 UMG 规范",
+      duration: "10 张 1920×1080 画板 · 34 组件母版",
+      platform: "PC / Console · 1920×1080 (16:9)",
+      tools: ["Penpot", "Game UI", "UE5 UMG", "CommonUI", "Interactive Demo"],
+      accentLabel: "URBAN ACTION RPG · PC & CONSOLE 16:9",
+      cover: "assets/ui-04/06-cover.jpg",
+      coverCaption: "Studio Preview 总览封面：中央主视觉展示带 Boss 失谐机甲 CR-09 的实机战斗 HUD，四周汇集街区大厅、特工养成、音轨驱动盘与都市委托网络。",
+      liveDemo: {
+        url: "projects/echo-frequency/index.html",
+        label: "在线试玩 16:9 交互原型",
+        desc: "包含 6 大可交互界面、Boss 战斗连击与连携技劈屏测试、PC / Xbox / PS5 键位切换、6 槽黑胶驱动盘实时词条对比与 90%/95% 主机安全区开关。"
+      },
+      summary:
+        "《回声频段 // ECHO: FREQUENCY》是一套面向 PC 与主机 16:9 宽屏的都市潮流二次元动作 RPG 游戏 UI 系统。作品从街头涂鸦机能与复古 CRT 视觉出发，以「暗底 ≥80%、高饱和撞色 <15%」的严格控色比例与「-10° 统一斜切 + 内部 0° 水平纠偏 + 硬描边双层错位阴影」的图形语法，构建出从街区据点大厅、实机战斗 HUD、特工养成、6 槽黑胶驱动盘到都市委托地图与 UE5 UMG 工程规范的完整闭环。",
+      metrics: [
+        { value: "10 张画板", label: "涵盖 6 大核心 1920×1080 主屏、3 大关键动态状态与组件规范板" },
+        { value: "13 Tokens", label: "Penpot 语义色板 + 34 个分级母版组件 + PC/Xbox/PS5 三端按键库" },
+        { value: "≤25 DC", label: "配套 UE5 UMG 9-Slice 切图、M_UI_SkewBar 残影材质与 CommonUI 路由规范" }
+      ],
+      context:
+        "在动作 RPG 实机体验中，高张力风格化视觉往往容易与战斗视野清晰度产生冲突；同时，跨 PC 键鼠与 Xbox/PS5 手柄的界面不仅需要统一的输入提示映射，还要从设计之初就满足 Unreal Engine 5 UMG 的 9-Slice 拉伸、等宽数字防抖动与 DrawCall 性能预算。",
+      approach:
+        "画布严格遵守 1920×1080 下的 95% 动作安全区（48px/28px）与 90% 标题安全区（96px/54px），并将实机战斗中心 1120×680 视野完全留白给 Boss「失谐机甲 CR-09」与动作前摇。信息体验上深入系统细节：战斗血条设计延迟残影扣血与 3000 dB 终结技环形充能；驱动盘换装不仅实时呈现红降绿升数值差，还在替换破坏电光朋克 4 件套时主动弹出破套装警示条，同时交付完整的浏览器可试玩 16:9 交互原型。",
+      uiSpec: {
+        grid: "1920×1080 (16:9) · Action Safe 95% / Title Safe 90% · Center 1120×680 Clear",
+        typography: "Inter Tight 900 Italic Hero + Noto Sans SC UI + JetBrains Mono Tabular Metrics",
+        palette: ["#090A0F", "#12141B", "#D9FF00", "#FF2A4B", "#00E5FF", "#FF9F1C"],
+        highlights: [
+          "13 项 Penpot Color Tokens 与 34 个规范母版（四态斜切按钮、S/A/B 稀有度框、三端键帽全集）",
+          "战斗 HUD 四角收敛：3 人小队动态切人、Boss CR-09 双层残影血条与失衡槽、S 级连击评级与 3000dB 终结技充能环",
+          "完整关键状态设计：CHAIN ATTACK 0.15× 时停劈屏、19% 低血红框受击 + Xbox 映射切换、驱动盘替换与 4PC 破套装警示"
+        ]
+      },
+      ueSpecs: [
+        { label: "DESIGN BASE / DPI", value: "1920×1080 (DPI 1.0) · 4K 2.0x · 21:9 SafeZone 四角象限锚定" },
+        { label: "9-SLICE & ATLAS", value: "128×64 斜切按钮 0.25 切角 · 128×128 白模灰度框动态染色复用 S/A/B 品质" },
+        { label: "UI SHADERS", value: "M_UI_SkewBar (UV Shear + smoothstep + 0.35s 残影) · M_UI_RadialGauge · RetainerBox CRT" },
+        { label: "COMMONUI INPUT", value: "UCommonActivatableWidgetStack 三层栈 · OnInputMethodChanged 自动切换 PC / Xbox / PS5" },
+        { label: "MOTION TIMING", value: "Hover 80–120ms Ease Out Expo · 卡片 Stagger 30ms · Chain Attack 140ms 劈屏时停" },
+        { label: "PERF BUDGET", value: "战斗 HUD ≤ 25 DrawCalls · 静态节点 Hit Test Invisible · 背包使用 TileView 对象池" }
+      ],
+      gallery: [
+        {
+          src: "assets/ui-04/06-cover.jpg",
+          layout: "full",
+          title: "01 / Studio Preview — 16:9 游戏 UI 系统总览封面",
+          caption: "中央聚焦带 Boss 失谐机甲 CR-09 的实机战斗 HUD，四周错落呈现街区大厅、特工养成、音轨驱动盘与都市委托网络。"
+        },
+        {
+          src: "assets/ui-04/01-lobby.jpg",
+          layout: "half",
+          title: "02 / 街区据点主大厅（Lobby · 1920×1080）",
+          caption: "复古音像据点背景配高对比电光黄主行动卡、斜切档案与货币栏、动态频谱及底部 ON AIR 街区广播。"
+        },
+        {
+          src: "assets/ui-04/02-combat.jpg",
+          layout: "half",
+          title: "03 / 实机战斗 HUD（Combat · 中心 1120×680 视野保护）",
+          caption: "正面直面声波机甲 Boss CR-09，四角收纳 3 人小队动态血条、Boss 残影血条与失衡槽、S 级连击评级及 3000dB 终结技环。"
+        },
+        {
+          src: "assets/ui-04/03-agents.jpg",
+          layout: "half",
+          title: "04 / 特工档案与养成（Agents · LV.58/60）",
+          caption: "-10° 斜切硬边大立绘搭配巨型低透明水印、波普角色贴纸、6 维等宽属性面板与六边形雷达图。"
+        },
+        {
+          src: "assets/ui-04/04-loadout.jpg",
+          layout: "half",
+          title: "05 / 音轨驱动盘装备系统（Loadout · 6 槽黑胶星环）",
+          caption: "中央 6 槽黑胶唱盘环绕 + 2PC/4PC 套装激活条，右侧区分闪电/同心波/双轴磁带 3 套专属盘芯图标与词条实时对比。"
+        },
+        {
+          src: "assets/ui-04/05-missions.jpg",
+          layout: "half",
+          title: "06 / 都市空洞委托网络（Missions · CRT 拓扑地图）",
+          caption: "青色荧光城市拓扑网格标定 4 处空洞委托坐标，右侧简报卡整合危级标签、Boss 弱点、稀有度掉落与固定高度出击 CTA。"
+        },
+        {
+          src: "assets/ui-04/state-a-chain.jpg",
+          layout: "half",
+          title: "07 / State A — CHAIN ATTACK 连携技 0.15× 时停劈屏态",
+          caption: "打满失衡槽后触发标志性电光黄/朱红斜切劈屏倒计时，夹缝透出时停压暗的 Boss 核心，VEX 与 SORA 斜切连携卡即时切人。"
+        },
+        {
+          src: "assets/ui-04/state-b-xbox.jpg",
+          layout: "half",
+          title: "08 / State B — 19% 低血受击红框警示 + Xbox 手柄输入态",
+          caption: "全屏四周朱红受击暗角、KIRA 残影低血与 -1,850 HP 告警，全局按键无缝切换为 Xbox 彩色手柄图标（X/A/Y/RT/LB/RB/B）。"
+        },
+        {
+          src: "assets/ui-04/state-c-compare.jpg",
+          layout: "half",
+          title: "09 / State C — 驱动盘替换词条差异与破套装系统警示",
+          caption: "并排对比当前与目标驱动盘，清晰呈现攻击/暴击/暴伤红降绿升差值，并主动预警「替换后将失去电光朋克 4 件套（4PC→3PC）」。"
+        },
+        {
+          src: "assets/ui-04/00-uikit.jpg",
+          layout: "full",
+          title: "10 / Design System & UE5 UMG 切图工程规范板",
+          caption: "汇总 13 个 Color Tokens 控比、四态斜切按钮层级、S/A/B 品质框、字阶与等宽数字规范、9-Slice 示意图及 PC/Xbox/PS5 映射矩阵。"
+        }
+      ],
+      outcome:
+        "完成了从视觉定调、Penpot 令牌与 34 个母版组件沉淀、10 张 1920×1080 终审画板、UE5 UMG 切图与材质规格文档到 16:9 浏览器可试玩交互原型的端到端交付，全面补齐了作品集在 PC/主机游戏界面与实时引擎 UI 落地方向的专业拼图。"
+    },
+
+    {
+      id: "ui-01",
+      number: "02",
       category: "ui",
       categoryLabel: "UI DESIGN",
       categoryZh: "移动产品 UI",
@@ -149,7 +267,7 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "ui-02",
-      number: "02",
+      number: "03",
       category: "ui",
       categoryLabel: "UI DESIGN",
       categoryZh: "生鲜零售 UI",
@@ -213,7 +331,7 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "ui-03",
-      number: "03",
+      number: "04",
       category: "ui",
       categoryLabel: "UI DESIGN",
       categoryZh: "健康数据 UI",
@@ -277,7 +395,7 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "ue-01",
-      number: "04",
+      number: "05",
       category: "ue",
       categoryLabel: "UNREAL ENGINE",
       categoryZh: "虚幻引擎 5.8 场景与地编",

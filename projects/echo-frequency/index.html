@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECHO: FREQUENCY — 16:9 都市潮流动作 RPG 游戏 UI 交互原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部审阅控制台（可一键隐藏进入纯 16:9 实机沉浸模式） -->
+  <header class="review-dock" id="review-dock">
+    <div class="dock-left">
+      <span class="dock-brand">ECHO://09</span>
+      <span class="dock-sub">16:9 URBAN ACTION RPG UI PROTOTYPE · ROWAN</span>
+    </div>
+
+    <nav class="dock-tabs" role="tablist" aria-label="游戏界面切换">
+      <button type="button" class="dock-tab is-active" data-screen="lobby" role="tab">01 街区大厅</button>
+      <button type="button" class="dock-tab" data-screen="combat" role="tab">02 实机战斗 HUD</button>
+      <button type="button" class="dock-tab" data-screen="agents" role="tab">03 特工养成</button>
+      <button type="button" class="dock-tab" data-screen="loadout" role="tab">04 驱动盘装备</button>
+      <button type="button" class="dock-tab" data-screen="missions" role="tab">05 都市委托</button>
+      <button type="button" class="dock-tab" data-screen="uikit" role="tab">06 UI Kit &amp; UMG</button>
+    </nav>
+
+    <div class="dock-right">
+      <button type="button" class="dock-ctrl" id="input-mode-btn" title="切换 PC 键鼠 / Xbox / PS5 按键提示">
+        <span class="ctrl-dot"></span>
+        <span id="input-mode-label">PC 键鼠</span>
+      </button>
+      <button type="button" class="dock-ctrl" id="safe-zone-btn" title="显示 90% 标题安全区 / 95% 动作安全区辅助线">
+        安全区网格
+      </button>
+      <button type="button" class="dock-ctrl" id="sfx-btn" title="切换潮流界面按键合成音效">
+        音效：开
+      </button>
+      <button type="button" class="dock-ctrl is-accent" id="fullscreen-btn" title="全屏体验 16:9 实机画面">
+        沉浸全屏 ⛶
+      </button>
+    </div>
+  </header>
+
+  <!-- 16:9 固定比例游戏画布舞台（1920×1080 基准等比缩放） -->
+  <main class="stage-viewport" id="stage-viewport">
+    <div class="game-stage" id="game-stage">
+      <!-- 微妙 CRT 扫描线 & 颗粒噪点层 -->
+      <div class="crt-overlay" aria-hidden="true"></div>
+
+      <!-- 切页潮流斜切过场幕布 -->
+      <div class="slash-transition" id="slash-transition" aria-hidden="true">
+        <div class="slash-band band-1"></div>
+        <div class="slash-band band-2"></div>
+        <div class="slash-text">SIGNAL SYNC // ECHO-09</div>
+      </div>
+
+      <!-- 90% / 95% 主机游戏安全区参考网格（审阅开关控制） -->
+      <div class="safe-zone-overlay is-hidden" id="safe-zone-overlay" aria-hidden="true">
+        <div class="safe-box action-safe"><span>ACTION SAFE 95% (48px / 28px)</span></div>
+        <div class="safe-box title-safe"><span>TITLE SAFE 90% (96px / 54px)</span></div>
+        <div class="safe-box combat-center"><span>COMBAT VIEW FOCUS ZONE (1120×680)</span></div>
+      </div>
+
+      <!-- ==================================================================
+           SCREEN 01: 街区据点主大厅 (LOBBY)
+           ================================================================== -->
+      <section class="game-screen is-active" id="screen-lobby" data-screen-panel="lobby">
+        <div class="screen-bg">
+          <img src="assets/lobby-bg.jpg" alt="回声频段街区据点大厅背景" />
+          <div class="bg-vignette"></div>
+          <div class="halftone-layer"></div>
+        </div>
+
+        <div class="screen-content lobby-layout">
+          <!-- 左上角：绳匠/特工档案与电量 -->
+          <div class="lobby-topbar">
+            <div class="proxy-badge skew-box">
+              <div class="unskew proxy-inner">
+                <div class="proxy-lv">LV.<span id="lobby-lv">54</span></div>
+                <div class="proxy-info">
+                  <div class="proxy-name" id="lobby-name">ROWAN_09</div>
+                  <div class="proxy-bar-track"><div class="proxy-bar-fill" style="width: 72%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lobby-currencies">
+              <div class="currency-pill skew-box">
+                <div class="unskew">
+                  <span class="cur-tag volt">⚡ BATTERY</span>
+                  <strong id="lobby-battery">186 / 240</strong>
+                </div>
+              </div>
+              <div class="currency-pill skew-box">
+                <div class="unskew">
+                  <span class="cur-tag cyan">◈ CREDITS</span>
+                  <strong id="lobby-credits">1,284,600</strong>
+                </div>
+              </div>
+              <div class="currency-pill skew-box">
+                <div class="unskew">
+                  <span class="cur-tag crimson">★ FILM</span>
+                  <strong id="lobby-film">4,820</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 中间主区域：左侧品牌冲击视觉 + 右侧斜切功能菜单 -->
+          <div class="lobby-main">
+            <div class="lobby-hero-left">
+              <div class="sticker-tag">FREQ-09 // LIVE BROADCAST · 22:45</div>
+              <h1 class="lobby-logo">
+                <span class="logo-en">ECHO:</span>
+                <span class="logo-en accent">FREQUENCY</span>
+                <span class="logo-cn">回声频段</span>
+              </h1>
+              <p class="lobby-tagline">
+                高架桥霓虹频段失真警报已触发 — 选择委托出击，或整备你的第九声波小队。
+              </p>
+
+              <!-- 动态街头音频频谱装饰 -->
+              <div class="audio-visualizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="lobby-menu-stack">
+              <button type="button" class="lobby-nav-card is-primary" data-goto-screen="missions">
+                <div class="unskew card-flex">
+                  <div>
+                    <span class="nav-idx">01 // DEPLOY</span>
+                    <div class="nav-title">都市委托 · 出击</div>
+                    <div class="nav-sub">4 个高危声波空洞待清理</div>
+                  </div>
+                  <div class="nav-right">
+                    <span class="keycap" data-bind-key="confirm">ENTER</span>
+                    <span class="big-arrow">▶</span>
+                  </div>
+                </div>
+              </button>
+
+              <div class="lobby-nav-row">
+                <button type="button" class="lobby-nav-card" data-goto-screen="combat">
+                  <div class="unskew">
+                    <span class="nav-idx crimson">02 // LIVE HUD</span>
+                    <div class="nav-title">实机战斗试玩</div>
+                    <div class="nav-sub">连击评级 · 切人 · 连携技</div>
+                  </div>
+                </button>
+                <button type="button" class="lobby-nav-card" data-goto-screen="agents">
+                  <div class="unskew">
+                    <span class="nav-idx cyan">03 // SQUAD</span>
+                    <div class="nav-title">特工养成档案</div>
+                    <div class="nav-sub">KIRA / VEX / SORA</div>
+                  </div>
+                </button>
+              </div>
+
+              <div class="lobby-nav-row">
+                <button type="button" class="lobby-nav-card" data-goto-screen="loadout">
+                  <div class="unskew">
+                    <span class="nav-idx volt">04 // VINYL</span>
+                    <div class="nav-title">音轨驱动盘</div>
+                    <div class="nav-sub">6 槽星环 · 词条实时对比</div>
+                  </div>
+                </button>
+                <button type="button" class="lobby-nav-card" data-goto-screen="uikit">
+                  <div class="unskew">
+                    <span class="nav-idx">05 // SYSTEM</span>
+                    <div class="nav-title">UI Kit &amp; UMG</div>
+                    <div class="nav-sub">组件规范 · 9-Slice 切图</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部潮流广播条 -->
+          <div class="lobby-footer">
+            <div class="broadcast-ticker">
+              <span class="ticker-badge">ON AIR</span>
+              <span class="ticker-text">SECTOR-04 高架空洞能量读数异常上升 · 推荐小队配置：[电感 VOLT] + [炽燃 BLAZE] · 按右下角按钮随时切换 PC/手柄映射</span>
+            </div>
+            <div class="footer-hints">
+              <span><kbd class="keycap sm" data-bind-key="confirm">ENTER</kbd> 确认</span>
+              <span><kbd class="keycap sm" data-bind-key="swapPrev">1</kbd><kbd class="keycap sm" data-bind-key="swapNext">2</kbd> 快捷切页</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN 02: 实机战斗 HUD (COMBAT HUD)
+           ================================================================== -->
+      <section class="game-screen" id="screen-combat" data-screen-panel="combat">
+        <div class="screen-bg">
+          <img src="assets/combat-bg.jpg" alt="都市高架桥动作战斗实机画面" />
+          <div class="combat-vignette"></div>
+        </div>
+
+        <!-- 受击暗红脉冲层 + 浮动伤害数字舞台 -->
+        <div class="damage-flash" id="damage-flash" aria-hidden="true"></div>
+        <div class="damage-numbers-layer" id="damage-numbers-layer" aria-hidden="true"></div>
+
+        <div class="screen-content combat-layout">
+          <!-- 左上：3 人小队动态状态组 -->
+          <div class="hud-top-left" id="hud-squad"></div>
+
+          <!-- 中上：Boss 血条与失衡条 (DAZE) -->
+          <div class="hud-top-center">
+            <div class="boss-header">
+              <span class="boss-tag">BOSS // LV.60</span>
+              <span class="boss-name" id="boss-name">失谐机甲 · CR-09「回声吞噬者」</span>
+              <span class="boss-hp-num" id="boss-hp-text">82,400 / 100,000</span>
+            </div>
+            <div class="boss-hp-shell skew-box">
+              <div class="boss-hp-ghost" id="boss-hp-ghost" style="width: 82.4%;"></div>
+              <div class="boss-hp-fill" id="boss-hp-fill" style="width: 82.4%;"></div>
+            </div>
+            <div class="boss-daze-row">
+              <div class="daze-shell skew-box">
+                <div class="daze-fill" id="boss-daze-fill" style="width: 68%;"></div>
+              </div>
+              <span class="daze-label">DAZE <strong id="boss-daze-text">68%</strong></span>
+            </div>
+          </div>
+
+          <!-- 右上：动态波普连击评级 + 任务追踪 -->
+          <div class="hud-top-right">
+            <div class="combo-panel" id="combo-panel">
+              <div class="combo-rank" id="combo-rank">S</div>
+              <div class="combo-meta">
+                <div class="combo-hits"><span id="combo-count">42</span> <small>HITS</small></div>
+                <div class="combo-sub" id="combo-sub">STYLE OVERDRIVE</div>
+              </div>
+            </div>
+
+            <div class="quest-tracker skew-box">
+              <div class="unskew">
+                <div class="qt-head">
+                  <span class="qt-dot"></span>
+                  <span>ACTIVE OBJECTIVE</span>
+                  <span class="qt-timer" id="combat-timer">02:48</span>
+                </div>
+                <div class="qt-title">击破 CR-09 失衡核心并触发连携技</div>
+                <div class="qt-step">▶ 剩余阶段：最终声波核心 (1/1)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 左下：交互演示模拟器（方便面试官直接点测各种战斗 HUD 状态！） -->
+          <div class="hud-bottom-left">
+            <div class="sim-bar">
+              <span class="sim-label">HUD INTERACTION TESTER</span>
+              <div class="sim-buttons">
+                <button type="button" class="sim-btn" id="sim-hit-btn">受击反馈测试</button>
+                <button type="button" class="sim-btn is-volt" id="sim-chain-btn">触发连携技 (CHAIN)</button>
+                <button type="button" class="sim-btn" id="sim-reset-btn">重置战斗状态</button>
+                <button type="button" class="sim-btn" data-goto-screen="lobby">
+                  <kbd class="keycap xs" data-bind-key="back">ESC</kbd> 返回大厅
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右下：动作技能按键组（普攻 / 闪避 / 强化特殊技 / 终结技 3000dB 充能环） -->
+          <div class="hud-bottom-right">
+            <button type="button" class="skill-btn is-attack" id="btn-attack" title="普通攻击 (快捷键 J)">
+              <span class="skill-icon">⚔</span>
+              <span class="skill-name">普攻</span>
+              <kbd class="keycap sm" data-bind-key="attack">LMB</kbd>
+            </button>
+
+            <button type="button" class="skill-btn is-dodge" id="btn-dodge" title="极限闪避 (快捷键 Space)">
+              <span class="skill-icon">⚡</span>
+              <span class="skill-name">闪避</span>
+              <kbd class="keycap sm" data-bind-key="dodge">SPACE</kbd>
+            </button>
+
+            <button type="button" class="skill-btn is-special" id="btn-special" title="强化特殊技 (快捷键 E)">
+              <span class="skill-icon">◈</span>
+              <span class="skill-name">特殊技</span>
+              <span class="skill-cost">45 EN</span>
+              <kbd class="keycap sm" data-bind-key="special">E</kbd>
+            </button>
+
+            <button type="button" class="skill-btn is-ult is-ready" id="btn-ult" title="终结技 (快捷键 Q)">
+              <svg class="ult-ring" viewBox="0 0 100 100">
+                <circle class="ult-ring-bg" cx="50" cy="50" r="44"></circle>
+                <circle class="ult-ring-fg" id="ult-ring-fg" cx="50" cy="50" r="44"></circle>
+              </svg>
+              <span class="ult-db" id="ult-db-text">3000</span>
+              <span class="skill-name">终结技</span>
+              <kbd class="keycap sm volt" data-bind-key="ult">Q</kbd>
+            </button>
+          </div>
+        </div>
+
+        <!-- ZZZ 招牌斜切劈屏：CHAIN ATTACK 连携技时停弹窗 -->
+        <div class="chain-overlay is-hidden" id="chain-overlay" role="dialog" aria-modal="true">
+          <div class="chain-banner">
+            <div class="chain-kicker">DAZE 100% // TIME DILATION 0.15×</div>
+            <div class="chain-title">CHAIN ATTACK !!</div>
+            <div class="chain-timer-bar"><div class="chain-timer-fill" id="chain-timer-fill"></div></div>
+          </div>
+          <div class="chain-choices" id="chain-choices"></div>
+          <button type="button" class="chain-cancel" id="chain-cancel-btn">取消连携 [ESC]</button>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN 03: 特工养成与档案 (AGENT ROSTER)
+           ================================================================== -->
+      <section class="game-screen" id="screen-agents" data-screen-panel="agents">
+        <div class="screen-bg dark-pattern">
+          <div class="giant-watermark" id="agent-watermark">KIRA</div>
+          <div class="zebra-strip top"></div>
+          <div class="halftone-layer"></div>
+        </div>
+
+        <div class="screen-content agents-layout">
+          <header class="subscreen-header">
+            <div class="sub-left">
+              <button type="button" class="back-pill" data-goto-screen="lobby">
+                <kbd class="keycap sm" data-bind-key="back">ESC</kbd> 返回大厅
+              </button>
+              <div class="sub-titles">
+                <span class="sub-kicker">03 // AGENT ROSTER &amp; UPGRADE</span>
+                <h2>特工档案与养成</h2>
+              </div>
+            </div>
+            <div class="sub-tabs" id="agent-detail-tabs">
+              <button type="button" class="sub-tab is-active" data-agent-tab="stats">基础属性 STATS</button>
+              <button type="button" class="sub-tab" data-agent-tab="skills">技能倍率 SKILLS</button>
+              <button type="button" class="sub-tab" data-goto-screen="loadout">音轨驱动 EQUIP ↗</button>
+            </div>
+          </header>
+
+          <div class="agents-body">
+            <!-- 左侧：特工切卡列 -->
+            <div class="agent-rail" id="agent-rail"></div>
+
+            <!-- 中央：破框二次元立绘展示舞台 -->
+            <div class="agent-stage">
+              <div class="agent-accent-slash" id="agent-accent-slash"></div>
+              <img class="agent-portrait" id="agent-portrait" src="assets/agent-kira.jpg" alt="特工立绘" />
+              <div class="agent-sticker-bottom">
+                <span class="rarity-stamp" id="agent-rarity">S</span>
+                <div>
+                  <div class="agent-display-name" id="agent-display-name">KIRA</div>
+                  <div class="agent-display-cn" id="agent-display-cn">绮罗 · 零号滑板刀客</div>
+                </div>
+              </div>
+              <div class="agent-quote-tag" id="agent-quote"></div>
+            </div>
+
+            <!-- 右侧：属性雷达与技能面板 -->
+            <div class="agent-inspector" id="agent-inspector"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN 04: 音轨驱动盘装备系统 (LOADOUT)
+           ================================================================== -->
+      <section class="game-screen" id="screen-loadout" data-screen-panel="loadout">
+        <div class="screen-bg dark-pattern">
+          <div class="giant-watermark">VINYL DRIVE</div>
+          <div class="halftone-layer"></div>
+        </div>
+
+        <div class="screen-content loadout-layout">
+          <header class="subscreen-header">
+            <div class="sub-left">
+              <button type="button" class="back-pill" data-goto-screen="agents">
+                <kbd class="keycap sm" data-bind-key="back">ESC</kbd> 返回特工
+              </button>
+              <div class="sub-titles">
+                <span class="sub-kicker">04 // DRIVE DISC LOADOUT</span>
+                <h2>音轨驱动盘 · <span id="loadout-agent-name">KIRA</span></h2>
+              </div>
+            </div>
+
+            <div class="loadout-agent-pills" id="loadout-agent-switcher"></div>
+          </header>
+
+          <div class="loadout-body">
+            <!-- 左侧：中央黑胶 6 槽星环 + 套装激活 -->
+            <div class="vinyl-column">
+              <div class="vinyl-ring-stage" id="vinyl-ring-stage">
+                <div class="vinyl-core">
+                  <div class="vinyl-grooves"></div>
+                  <img id="vinyl-center-avatar" src="assets/agent-kira.jpg" alt="当前特工" />
+                  <div class="vinyl-slot-label">SLOT <span id="active-slot-roman">I</span></div>
+                </div>
+                <div class="vinyl-slots" id="vinyl-slots"></div>
+              </div>
+
+              <div class="set-bonus-panel" id="set-bonus-panel"></div>
+            </div>
+
+            <!-- 右侧：库存筛选列表 + 词条实时对比与装配 -->
+            <div class="inventory-column">
+              <div class="inv-filter-bar">
+                <div class="inv-slot-info">当前筛选：槽位 <strong id="inv-slot-title">I</strong></div>
+                <div class="rarity-filters" id="rarity-filters">
+                  <button type="button" class="rf-btn is-active" data-rarity="ALL">全部</button>
+                  <button type="button" class="rf-btn r-S" data-rarity="S">S 级</button>
+                  <button type="button" class="rf-btn r-A" data-rarity="A">A 级</button>
+                  <button type="button" class="rf-btn r-B" data-rarity="B">B 级</button>
+                </div>
+              </div>
+
+              <div class="disc-grid" id="disc-grid"></div>
+
+              <div class="disc-compare-box" id="disc-compare-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN 05: 都市街区委托与空洞地图 (MISSIONS)
+           ================================================================== -->
+      <section class="game-screen" id="screen-missions" data-screen-panel="missions">
+        <div class="screen-bg dark-pattern">
+          <div class="crt-map-grid"></div>
+          <div class="halftone-layer"></div>
+        </div>
+
+        <div class="screen-content missions-layout">
+          <header class="subscreen-header">
+            <div class="sub-left">
+              <button type="button" class="back-pill" data-goto-screen="lobby">
+                <kbd class="keycap sm" data-bind-key="back">ESC</kbd> 返回大厅
+              </button>
+              <div class="sub-titles">
+                <span class="sub-kicker">05 // URBAN COMMISSION NETWORK</span>
+                <h2>都市空洞委托网络</h2>
+              </div>
+            </div>
+
+            <div class="difficulty-toggle" id="difficulty-toggle">
+              <button type="button" class="diff-btn is-active" data-diff="normal">标准难度 NORMAL</button>
+              <button type="button" class="diff-btn is-hard" data-diff="extreme">极危挑战 EXTREME ×1.5</button>
+            </div>
+          </header>
+
+          <div class="missions-body">
+            <!-- 左侧：荧光拓扑都市地图 -->
+            <div class="city-map-panel">
+              <svg class="map-routes" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 280 228 L 560 312 L 740 168" stroke="rgba(217,255,0,0.35)" stroke-width="2" stroke-dasharray="8 6" fill="none" />
+                <path d="M 280 228 L 420 432 L 560 312" stroke="rgba(0,229,255,0.32)" stroke-width="2" stroke-dasharray="6 6" fill="none" />
+                <circle cx="280" cy="228" r="56" stroke="rgba(255,42,75,0.28)" stroke-width="1.5" fill="rgba(255,42,75,0.06)" />
+                <circle cx="420" cy="432" r="46" stroke="rgba(168,85,247,0.28)" stroke-width="1.5" fill="rgba(168,85,247,0.06)" />
+              </svg>
+              <div class="map-sector-label" style="top: 12%; left: 8%;">SECTOR 04 // OVERPASS</div>
+              <div class="map-sector-label" style="top: 16%; right: 10%;">DOCK 07 // HARBOR</div>
+              <div class="map-sector-label" style="bottom: 14%; left: 10%;">LINE 09 // SUBWAY HOLLOW</div>
+              <div class="map-nodes" id="map-nodes"></div>
+            </div>
+
+            <!-- 右侧：倾斜委托档案简报 -->
+            <div class="mission-brief-card" id="mission-brief-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN 06: UI KIT & UE5 UMG 工程规范板
+           ================================================================== -->
+      <section class="game-screen" id="screen-uikit" data-screen-panel="uikit">
+        <div class="screen-bg dark-pattern">
+          <div class="halftone-layer"></div>
+        </div>
+
+        <div class="screen-content uikit-layout">
+          <header class="subscreen-header">
+            <div class="sub-left">
+              <button type="button" class="back-pill" data-goto-screen="lobby">
+                <kbd class="keycap sm" data-bind-key="back">ESC</kbd> 返回大厅
+              </button>
+              <div class="sub-titles">
+                <span class="sub-kicker">06 // DESIGN SYSTEM · PENPOT TOKENS &amp; UE5 UMG SPEC</span>
+                <h2>游戏组件规范库与 UMG 切图工程板</h2>
+              </div>
+            </div>
+            <div class="sub-kicker">点击任意色块即可复制 Hex · 详细文档见 docs/ 目录</div>
+          </header>
+
+          <div class="uikit-grid">
+            <!-- 1. Color Tokens -->
+            <div class="kit-card">
+              <div class="kit-head"><span>01 / COLOR TOKENS</span><small>高对比撞色严格控比 &lt;15%</small></div>
+              <div class="token-grid" id="kit-tokens"></div>
+            </div>
+
+            <!-- 2. Button States & Skew Grammar -->
+            <div class="kit-card">
+              <div class="kit-head"><span>02 / BUTTON STATES (-10° SKEW)</span><small>实机可交互测试四态</small></div>
+              <div class="btn-states-row">
+                <button type="button" class="demo-btn is-volt"><span>PRIMARY VOLT</span></button>
+                <button type="button" class="demo-btn is-crimson"><span>BURST / DANGER</span></button>
+                <button type="button" class="demo-btn is-ghost"><span>SECONDARY GHOST</span></button>
+                <button type="button" class="demo-btn is-disabled" disabled><span>DISABLED 40%</span></button>
+              </div>
+              <div class="rarity-kit-row">
+                <div class="rarity-chip r-S"><strong>S</strong><span>限定金橙 #FF9F1C</span></div>
+                <div class="rarity-chip r-A"><strong>A</strong><span>高阶紫 #B16CEA</span></div>
+                <div class="rarity-chip r-B"><strong>B</strong><span>基础青 #29B6F6</span></div>
+              </div>
+            </div>
+
+            <!-- 3. UE5 UMG 9-Slice Diagram -->
+            <div class="kit-card">
+              <div class="kit-head"><span>03 / UE5 UMG 9-SLICE &amp; MATERIAL</span><small>小图拉伸 + Shader 抗锯齿</small></div>
+              <div class="nine-slice-box">
+                <div class="ns-diagram">
+                  <div class="ns-cell corner">固定角<br/>0.25</div>
+                  <div class="ns-cell edge">横向拉伸</div>
+                  <div class="ns-cell corner">固定角<br/>0.25</div>
+                  <div class="ns-cell edge">纵向拉伸</div>
+                  <div class="ns-cell center">纯色核心<br/>128×64</div>
+                  <div class="ns-cell edge">纵向拉伸</div>
+                  <div class="ns-cell corner">固定角</div>
+                  <div class="ns-cell edge">横向拉伸</div>
+                  <div class="ns-cell corner">固定角</div>
+                </div>
+                <ul class="umg-spec-list">
+                  <li><strong>M_UI_SkewBar</strong>：UV Shear + smoothstep 抗锯齿 + 0.35s 延迟残影扣血</li>
+                  <li><strong>CommonUI 输入路由</strong>：监听 OnInputMethodChanged 自动切换键鼠/手柄图标</li>
+                  <li><strong>性能红线</strong>：战斗 HUD ≤ 25 DrawCalls，纯展示节点默认 Hit Test Invisible</li>
+                  <li><strong>RetainerBox</strong>：仅切页 180ms 激活 RGB 色差与扫描线后处理</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 4. Cross-Platform Input Prompt Matrix -->
+            <div class="kit-card">
+              <div class="kit-head"><span>04 / COMMONUI INPUT MAPPING</span><small>PC / Xbox / PS5 规范映射</small></div>
+              <div class="input-matrix">
+                <div class="im-row im-head"><span>ACTION</span><span>PC 键鼠</span><span>XBOX</span><span>PS5</span></div>
+                <div class="im-row"><span>普攻 / 确认</span><span><kbd class="keycap xs">LMB</kbd> / <kbd class="keycap xs">ENTER</kbd></span><span><kbd class="keycap xs">X</kbd> / <kbd class="keycap xs">A</kbd></span><span><kbd class="keycap xs">□</kbd> / <kbd class="keycap xs">×</kbd></span></div>
+                <div class="im-row"><span>极限闪避</span><span><kbd class="keycap xs">SPACE</kbd></span><span><kbd class="keycap xs">A</kbd></span><span><kbd class="keycap xs">×</kbd></span></div>
+                <div class="im-row"><span>强化特殊技</span><span><kbd class="keycap xs">E</kbd></span><span><kbd class="keycap xs">Y</kbd></span><span><kbd class="keycap xs">△</kbd></span></div>
+                <div class="im-row"><span>终结技 (3000dB)</span><span><kbd class="keycap xs volt">Q</kbd></span><span><kbd class="keycap xs volt">RT</kbd></span><span><kbd class="keycap xs volt">R2</kbd></span></div>
+                <div class="im-row"><span>切换小队特工</span><span><kbd class="keycap xs">1</kbd> <kbd class="keycap xs">2</kbd> <kbd class="keycap xs">3</kbd></span><span><kbd class="keycap xs">LB</kbd> <kbd class="keycap xs">RB</kbd></span><span><kbd class="keycap xs">L1</kbd> <kbd class="keycap xs">R1</kbd></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 游戏内 Toast 提示 -->
+      <div class="game-toast" id="game-toast" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="game-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

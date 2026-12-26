@@ -1,0 +1,5 @@
+# Raw lossless Penpot PNG exports & backup assets (web uses compressed assets/ui-04/*.jpg)
+projects/echo-frequency/exports/
+projects/echo-frequency/assets/combat-bg-empty.jpg
+.DS_Store
+Thumbs.db
