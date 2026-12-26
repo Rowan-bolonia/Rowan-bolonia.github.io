@@ -68,13 +68,13 @@ window.PORTFOLIO_DATA = {
     contact: {
       email: "bolonia055@gmail.com",
       wechat: "xu_c2en",
+      resumePdf: "assets/Rowan_Resume.pdf",
+      resumeFilename: "Rowan_个人简历.pdf",
       socials: [
         { label: "Penpot", url: "https://design.penpot.app/" },
-        { label: "Behance", url: "#" },
-        { label: "ArtStation", url: "#" },
         { label: "GitHub", url: "https://github.com/Rowan-bolonia" }
       ],
-      note: "如需查看 Penpot 原始设计源文件、《遗弃之境》实机演示视频或进一步交流合作，欢迎随时联系。"
+      note: "如需查看 Penpot 原始设计源文件、《遗弃之境》实机演示视频或进一步交流合作，欢迎下载个人简历或随时联系。"
     }
   },
 

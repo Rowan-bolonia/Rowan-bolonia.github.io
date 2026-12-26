@@ -1412,6 +1412,14 @@ button {
   max-width: 600px;
 }
 
+.contact-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .contact-grid {
   margin-top: 28px;
   display: grid;
@@ -2324,6 +2332,17 @@ button {
 
   .nav-pill {
     padding: 0 10px 0 14px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .btn-glass,
+  .header-actions .btn-primary {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
   }
 
   .header-actions .btn-glass .btn-label {

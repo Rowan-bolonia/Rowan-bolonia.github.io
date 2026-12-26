@@ -39,7 +39,9 @@
     capabilitiesGrid: document.getElementById("capabilities-grid"),
     experienceList: document.getElementById("experience-list"),
     contactNote: document.getElementById("contact-note"),
+    contactActions: document.getElementById("contact-actions"),
     contactGrid: document.getElementById("contact-grid"),
+    navResumeBtn: document.getElementById("nav-resume-btn"),
     footerCopy: document.getElementById("footer-copy"),
     footerSocials: document.getElementById("footer-socials"),
     caseModal: document.getElementById("case-modal"),
@@ -201,9 +203,27 @@
       )
       .join("");
 
-    // 联系
+    // 联系与个人简历下载
     const c = p.contact;
     els.contactNote.textContent = c.note;
+    if (els.navResumeBtn && c.resumePdf) {
+      els.navResumeBtn.href = c.resumePdf;
+      els.navResumeBtn.setAttribute("download", c.resumeFilename || "Rowan_Resume.pdf");
+    }
+    if (els.contactActions && c.resumePdf) {
+      const fn = escapeHtml(c.resumeFilename || "Rowan_Resume.pdf");
+      const href = escapeHtml(c.resumePdf);
+      els.contactActions.innerHTML = `
+        <a href="${href}" download="${fn}" class="btn-primary btn-lg" data-resume-download>
+          <span>下载个人简历 PDF</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a href="${href}" target="_blank" rel="noopener noreferrer" class="btn-glass btn-lg">
+          <span>在线预览简历</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      `;
+    }
     els.contactGrid.innerHTML = `
       <div class="contact-tile">
         <span class="mono-label">EMAIL</span>
@@ -956,6 +976,11 @@
         } else {
           showToast(`请手动复制：${text}`);
         }
+        return;
+      }
+
+      if (e.target.closest("[data-resume-download]") || e.target.closest("#nav-resume-btn")) {
+        showToast("正在下载 Rowan 个人简历 PDF…");
       }
     });
 

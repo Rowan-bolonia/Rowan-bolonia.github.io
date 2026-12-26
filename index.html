@@ -40,8 +40,12 @@
             <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
             <span class="btn-label" id="theme-label">浅色</span>
           </button>
-          <button type="button" class="btn-primary" id="export-pdf-btn">
-            <span>导出 PDF</span>
+          <a href="assets/Rowan_Resume.pdf" download="Rowan_个人简历.pdf" class="btn-glass" id="nav-resume-btn" title="下载 Rowan 个人简历 PDF">
+            <span>简历 PDF</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <button type="button" class="btn-primary" id="export-pdf-btn" title="导出整套作品集 PDF 画册">
+            <span>作品集 PDF</span>
             <span class="btn-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
@@ -205,6 +209,7 @@
             <span class="mono-label">03 / GET IN TOUCH</span>
             <h2 class="contact-heading">期待交流新的 UI 产品与 Unreal Engine 实时视觉项目。</h2>
             <p class="contact-note" id="contact-note"></p>
+            <div class="contact-actions" id="contact-actions"></div>
           </div>
           <div class="contact-grid" id="contact-grid"></div>
         </div>
