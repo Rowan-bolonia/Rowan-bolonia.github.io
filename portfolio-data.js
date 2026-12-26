@@ -28,7 +28,7 @@ window.PORTFOLIO_DATA = {
       { value: "01", label: "UE5 实时渲染项目" },
       { value: "40+", label: "沉淀核心交互界面" }
     ],
-    toolStack: ["Penpot", "Figma", "Unreal Engine 5.8", "Blender 5.3", "Landscape", "NavMesh", "Design System"],
+    toolStack: ["Penpot", "Figma", "Unreal Engine 5.8", "Hardware Lumen", "Path Tracer", "Blender 5.3", "Design System"],
     capabilities: [
       {
         index: "01",
@@ -40,9 +40,9 @@ window.PORTFOLIO_DATA = {
       {
         index: "02",
         tag: "REAL-TIME 3D",
-        title: "Unreal Engine 5 实时创作",
-        desc: "在《遗弃之境》等三维实时项目中探索电影感灯光氛围、场景叙事与交互体验融合。",
-        items: ["UE5 关卡构图（Blockout）与场景搭建", "Lumen 全局光照与体积雾情绪塑造", "PBR 材质表现与后期调色（Post Process）", "蓝图交互逻辑与实时帧率性能优化"]
+        title: "Unreal Engine 5.8 实时创作",
+        desc: "在《遗弃之境》V3.9 等三维实时项目中探索 Hardware Lumen 光影、海岸孤城叙事与工程化验收管线。",
+        items: ["UE 5.8 海岸地形塑形与大规模孤城关卡搭建", "Hardware Lumen + Hit Lighting 与 7.6° 黄昏光影", "Path Tracer 64spp + OIDN 离线级室内与石雕精渲", "NavMesh 全程实走校验与 Python 自动化性能压测"]
       },
       {
         index: "03",
@@ -280,79 +280,103 @@ window.PORTFOLIO_DATA = {
       number: "04",
       category: "ue",
       categoryLabel: "UNREAL ENGINE",
-      categoryZh: "虚幻引擎 5.8 地编关卡",
+      categoryZh: "虚幻引擎 5.8 场景与地编",
       isPlaceholder: false,
-      themeTint: "#D97745",
-      title: "遗弃之境",
-      titleEn: "Forsaken Realm — UE 5.8 Medieval Dusk Village Level & Interior Pipeline",
-      subtitle: "基于 Unreal Engine 5.8 打造的黄昏中世纪废土山谷村庄关卡，实现 12 栋可进入室内陈设、水洼倒影氛围与 1080p 稳态 60 FPS 实机漫游。",
+      themeTint: "#D98A45",
+      title: "遗弃之境 · V3.9 弃港与荒败街区",
+      titleEn: "The Forsaken Realm — UE 5.8 Hardware Lumen & Path Tracer (v3.9-scene-final)",
+      subtitle: "基于 Unreal Engine 5.8（DX12 / Hardware Lumen + Path Tracer）打造的临海绝壁中世纪孤城与搁浅弃港关卡，涵盖 35 组建筑群、207.9 m 全程实机漫游与 10 镜 2880p 超采样成品。",
       year: "2026",
-      role: "独立关卡地编 / 灯光氛围 / 模块化室内 / 性能调优",
-      duration: "UE 5.8 全管线实机项目（M0–M10b）",
-      platform: "PC / Unreal Engine 5.8 (DX11)",
-      tools: ["Unreal Engine 5.8", "Blender 5.3", "Landscape", "NavMesh", "Python QA"],
-      accentLabel: "UNREAL ENGINE 5.8 · LEVEL ART",
-      cover: "assets/ue-01/keyart.jpg",
-      coverCaption: "《遗弃之境》M10b 实机 PIE 主视角渲染（CAM_KeyArt_Lit · 1920×1080 · 59.999 FPS / 16.667 ms）",
+      role: "独立关卡地编 / 灯光渲染 / 资产与自动化 QA",
+      duration: "UE 5.8 终版（v3.9-scene-final）",
+      platform: "PC / Unreal Engine 5.8 (DX12 · SM6)",
+      tools: ["Unreal Engine 5.8", "Hardware Lumen", "Nanite", "Path Tracer", "Blender 5.3", "Python QA"],
+      accentLabel: "UNREAL ENGINE 5.8 · V3.9 FINAL",
+      cover: "assets/ue-01/01-harbor-fortress.jpg",
+      coverCaption: "《遗弃之境》V3.9 终稿主视觉：废土海港搁浅残船与悬崖孤城（UE 5.8 Hardware Lumen · 2880×1620 超采样至 1080p）",
       summary:
-        "《遗弃之境》（Forsaken Realm）是基于 Unreal Engine 5.8 构建的第三人称可漫游中世纪黄昏废土村庄关卡。项目以山谷入村主路为视觉引导轴线，串联村口牌楼、古井篝火广场、酒馆大厅、11 栋功能各异的一层室内建筑，以及远景高地的哥特玫瑰窗废墟教堂与山巅城堡，在保留浓烈落日氛围的同时达成全机位 1080p 稳态 60 FPS。",
+        "《遗弃之境》（The Forsaken Realm · v3.9-scene-final）是基于 Unreal Engine 5.8（DX12 / SM6 / Hardware Lumen）打造的临海绝壁中世纪废土孤城与弃港实机关卡。项目以 7.6° 金色黄昏余晖贯通西南搁浅残船栈桥、海湾防波城墙、密林拒马村门、水井余烬集市、紧凑中世纪主街、可进入壁炉酒馆与山顶哥特大教堂，完整打通从海港登岸至教堂门廊 207.93 m 无缝第三人称漫游体验。",
       metrics: [
-        { value: "60.0 FPS", label: "5 大核心机位冷启动 PIE 实测 16.67 ms 满帧（超 33.3 ms 为 0）" },
-        { value: "12 栋室内", label: "守卫室、铁匠铺、酒馆大厅、教堂祭坛等全可进入探索空间" },
-        { value: "63,992 面", label: "Blender 5.3 合并 11 组室内家具网格、双 UV 与 91 凸包碰撞" }
+        { value: "35 组建筑", label: "12 栋核心楼 + 22 栋街区楼 + F08 遗迹，含 27,880 HISM 植被/散件" },
+        { value: "207.9 m", label: "栈桥默认出生实走至教堂前廊（3,810 帧零掉落、48/48 NavMesh 贯通）" },
+        { value: "33.7–45.5", label: "DX12 SM6 硬件 Lumen + Hit Lighting 1080p Epic 十镜实测 FPS" }
       ],
       context:
-        "项目围绕「黄昏时分被遗弃的边境山谷村落」展开世界观叙事：既要在宏观地标层面通过村口牌楼框景、石路积水反光、绯红纹章旗帜与山顶教堂剪影形成强烈的一眼记忆点，又要在微观探索层面让玩家以第三人称自由步入村内每一栋建筑，从翻倒的桌凳、铁匠淬火桶、药草柜台与倒下的祭坛烛台中读出环境故事。",
+        "V3.9 终版在既有中世纪废土村庄基础上向西南海岸延伸，重塑了 70,281 个地形采样点以开凿海湾、弯坡与堤岸，构建出「搁浅残船与破损栈桥 → 密林门楼拒马防线 → 水井余烬集市与中世纪主街 → 山顶哥特主教堂与海崖城堡」四段递进式空间叙事。既追求 7.6° 落日金海与冷色港湾水面的强氛围视觉冲击，也要求每一处海岸坡脚散石、栈桥木板与室内门道均经得起第三人称近距离实走检验。",
       approach:
-        "工作流融合 Blender 5.3 资产建模与 Unreal Engine 5.8 工程化地编管线：外景依托山谷地形与积水石路构建由低到高的纵深构图，以暖橙晚霞、提灯、篝火与酒馆暖窗形成冷暖对比；室内采用模块化建筑外壳与按房间合并的原创家具网格，配合 32 m 剔除距离与 20.5 m 无阴影局部补光控制渲染开销。同时引入自动化 Python Remote Execution 脚本，对 4 m 主路净宽（515/515）、NavMesh 导航连通性（19/19）与 11 处室内入口盒测进行全量回归验证。",
+        "渲染端全面升级至 DX12 / SM6 硬件 Lumen 与反射 Hit Lighting（Epic 1080p 实时运行，10 张精修外景以 2880×1620 超采样导出），并对酒馆壁炉内景与哥特玫瑰花窗采用独立 MRQ 进程执行 Path Tracer 64spp + OIDN 2.3.1 降噪精渲。资产与工程端结合 Blender 5.3 原创 12.1×4.0 m 横倾 16° 残船、塌瓦屋顶、封窗木板、撕裂摊棚与 Nanite 双 UV 网格，配套 Python Remote Execution 自动化脚本完成 2,358 个散件逐顶点零离地扫描、636+222 段 4 m 净宽扫掠、207.93 m 逐帧走测与十镜时序性能回归。",
       ueSpecs: [
-        { label: "LEVEL", value: "/Game/ForsakenRealm/Maps/LV_ForsakenRealm_Main" },
-        { label: "ENGINE", value: "Unreal Engine 5.8 · DX11 · 1920×1080 PIE" },
-        { label: "LIGHTING", value: "黄昏大气散射 + 积水反射 + 提灯/篝火/无阴影室内局部补光" },
-        { label: "ASSETS", value: "Blender 5.3 模块化外壳 + 11 组室内合并网格（63,992 Tris / 91 凸包）" },
-        { label: "NAVIGATION", value: "第三人称实机漫游 · 主路 4 m 净宽 515/515 · NavMesh 19/19" },
-        { label: "PERFORMANCE", value: "五机位均帧 59.999 FPS · 均帧耗时 16.667 ms · 最慢帧 16.742 ms" }
+        { label: "BUILD / LEVEL", value: "v3.9-scene-final · /Game/ForsakenRealm/Maps/LV_ForsakenRealm_Main" },
+        { label: "RENDER PIPELINE", value: "UE 5.8 · DX12 SM6 · Hardware Lumen + Hit Lighting + Path Tracer 64spp (OIDN)" },
+        { label: "WORLD & ASSETS", value: "1,018,081 地形采样 · 35 组建筑 · 683 静态网格 + 27,880 HISM · Blender 5.3 Nanite" },
+        { label: "LIGHTING MOOD", value: "7.6° 落日金色余晖 · 港湾水洼反射 · 提灯/余烬炭圈与壁炉暖光引导" },
+        { label: "PLAYABILITY QA", value: "207.93 m 实走 74.09 s（3,810 帧零阻塞）· 48/48 NavMesh · 2,358 散件零离地" },
+        { label: "BENCHMARK", value: "1080p Epic 100% 渲染十镜实测 33.66–45.52 FPS（21.97–29.71 ms · 显存峰值 7.65 GiB）" }
       ],
       gallery: [
         {
-          src: "assets/ue-01/keyart.jpg",
+          src: "assets/ue-01/01-harbor-fortress.jpg",
           layout: "full",
-          title: "01 / 黄昏主视角实机渲染（CAM_KeyArt · 60 FPS）",
-          caption: "石路积水倒映落日暖霞，前景绯红纹章旗帜与提灯压景，视线沿主路自然聚焦至古井广场、玫瑰窗废墟教堂与山巅城堡。"
+          title: "01 / 废土海港搁浅残船与悬崖孤城（Lumen 2880p 超采样）",
+          caption: "横倾 16° 搁浅残船、破帆渔网与断链锚定冷色海湾前景，熄灭烽火塔后方展开悬崖防波城墙、哥特大教堂与山巅双塔。"
         },
         {
-          src: "assets/ue-01/gate.jpg",
+          src: "assets/ue-01/02-pier-sunset.jpg",
           layout: "half",
-          title: "02 / 村口牌楼框景构图（CAM_A_Gate）",
-          caption: "以入村木石门楼作为天然前景画框，两侧红旗对称收束视线，远景教堂尖塔与山顶堡垒层层递进。"
+          title: "02 / 黄昏栈桥、木吊机与金色海面（Lumen 2880p 超采样）",
+          caption: "7.6° 落日逆光勾勒栈桥破口、港口木吊机与悬灯剪影，成为第三人称玩家默认登岸出发的视觉起点。"
         },
         {
-          src: "assets/ue-01/well.jpg",
+          src: "assets/ue-01/03-seacliff-fortress.jpg",
           layout: "half",
-          title: "03 / 古井广场与篝火节点（CAM_B_Well）",
-          caption: "村落中轴线核心汇聚点，篝火与纹章旗帜照亮石井细节，仰视角强化废墟教堂与高地城堡的压迫感。"
+          title: "03 / 临海绝壁防波城墙与修道院双塔（Lumen 2880p 超采样）",
+          caption: "35 组层叠半木结构建筑群依海崖防波城墙盘踞而起，与后方修道院钟楼、圆锥哨塔及冷峻山脊形成史诗天际线。"
         },
         {
-          src: "assets/ue-01/tavern-hall.jpg",
+          src: "assets/ue-01/04-forest-gate.jpg",
           layout: "half",
-          title: "04 / V12 酒馆大厅实机内景（59.998 FPS）",
-          caption: "壁炉火光、吊灯烛台与木构梁柱营造浓郁中世纪室内氛围，兼顾可通行红毯动线与桌面细节陈设。"
+          title: "04 / 密林村门拒马防线与石板水洼倒影（Lumen 2880p 超采样）",
+          caption: "石拱门楼、木质拒马防线与双侧暖光提灯收束视线，湿润石板路的水洼精准映射硬件 Lumen Hit Lighting 暖光倒影。"
         },
         {
-          src: "assets/ue-01/top-overview.jpg",
+          src: "assets/ue-01/05-wasteland-market.jpg",
           layout: "half",
-          title: "05 / 山谷地形与全村动线鸟瞰（CAM_Top）",
-          caption: "完整呈现东西山脊围合地形、入村 S 型石路主轴、建筑群疏密节奏与山顶教堂城堡高差布局。"
+          title: "05 / 废土水井集市、余烬篝火与大教堂（Lumen 2880p 超采样）",
+          caption: "破损撕裂摊棚、压低至地面的循环火烟炭圈与散落货箱共同构建荒败村落中轴广场，远景仰望哥特主教堂。"
         },
         {
-          src: "assets/ue-01/interiors-overview.jpg",
+          src: "assets/ue-01/06-cathedral-sea.jpg",
+          layout: "half",
+          title: "06 / 哥特钟楼尖塔俯瞰落日金海（Lumen 2880p 超采样）",
+          caption: "高位机位呈现哥特石雕钟楼、锥形木石塔顶与错落屋瓦，背景铺展波光粼粼的落日金色海平面。"
+        },
+        {
+          src: "assets/ue-01/07-medieval-street.jpg",
+          layout: "half",
+          title: "07 / 紧凑中世纪主街纵深与哥特主教堂（Lumen 2880p 超采样）",
+          caption: "绯红纹章连旗、木构连廊、封窗钉板与两列暖灯共同压缩街道纵深感，自然引导视线直达井市与主教堂。"
+        },
+        {
+          src: "assets/ue-01/08-epic-aerial.jpg",
           layout: "full",
-          title: "06 / M10b 全村 12 处一层室内探索接触表（V01–V11）",
-          caption: "守卫室、铁匠铺、民居、长屋、谷仓、牧师居所、药草点、杂货铺、马厩及教堂中殿与祭坛，每栋建筑均独立完成环境叙事摆设与碰撞通道验证。"
+          title: "08 / 海港至大教堂全景鸟瞰与全地形展示（Lumen 2880p 超采样）",
+          caption: "1,018,081 采样地形一镜尽收：西南搁浅残船与海湾栈桥沿密林弯坡盘旋进入悬崖孤城，完整展示 207.9 m 探索动线。"
+        },
+        {
+          src: "assets/ue-01/09-tavern-pathtracer.jpg",
+          layout: "half",
+          title: "09 / 酒馆壁炉暖光内景（Path Tracer 64spp + OIDN 2.3.1）",
+          caption: "独立 MRQ 路径追踪精渲，细腻还原壁炉火光、木梁纹理、吧台瓶罐与完整原创桌椅家具陈设的物理漫反射阴影。"
+        },
+        {
+          src: "assets/ue-01/10-rosewindow-pathtracer.jpg",
+          layout: "half",
+          title: "10 / 哥特教堂玫瑰花窗与石雕特写（Path Tracer 64spp + OIDN 2.3.1）",
+          caption: "路径追踪特写呈现风化砖石质感、镂空玫瑰花窗几何结构与木质脚手架在低角度黄昏光下的真实微阴影细节。"
         }
       ],
       outcome:
-        "《遗弃之境》从 M0 工程搭建推进至 M10b 全村一层内景闭环，不仅完成了具有电影感黄昏氛围的外景与 12 栋可进入室内空间，还沉淀了 Blender 批量资产规范、32 m 剔除优化策略以及 Python 自动化多机位采样与性能压测流程，在 1080p 实机 PIE 中实现全机位稳定 60 FPS。"
+        "《遗弃之境》V3.9 终版实现了从单村落原型到「海港—孤城—室内」一体化完整海岸关卡的跨越：不仅交付了 10 张 2880p 超采样 Hardware Lumen 与 Path Tracer 64spp 电影级实机成图，更通过自动化脚本完成 207.93 m 实走、2,358 散件零离地复扫及 DX12 Epic 十镜 33.7–45.5 FPS 稳态性能封版。"
     }
   ]
 };
