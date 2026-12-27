@@ -485,7 +485,7 @@ window.PORTFOLIO_DATA = {
       themeTint: "#D98A45",
       title: "遗弃之境 · V3.9 弃港与荒败街区",
       titleEn: "The Forsaken Realm — UE 5.8 Hardware Lumen & Path Tracer (v3.9-scene-final)",
-      subtitle: "基于 Unreal Engine 5.8（DX12 / Hardware Lumen + Path Tracer）打造的临海绝壁中世纪孤城与搁浅弃港关卡，涵盖 35 组建筑群、207.9 m 全程实机漫游与 10 镜 2880p 超采样成品。",
+      subtitle: "基于 Unreal Engine 5.8（DX12 / Hardware Lumen + Path Tracer）打造的临海绝壁中世纪孤城与搁浅弃港关卡，涵盖 35 组建筑群、207.9 m 全程实机漫游、30s 1080p 实机精剪宣传片与 10 镜 2880p 超采样成品。",
       year: "2026",
       role: "独立关卡地编 / 灯光渲染 / 资产与自动化 QA",
       duration: "UE 5.8 终版（v3.9-scene-final）",
@@ -513,6 +513,11 @@ window.PORTFOLIO_DATA = {
         { label: "PLAYABILITY QA", value: "207.93 m 实走 74.09 s（3,810 帧零阻塞）· 48/48 NavMesh · 2,358 散件零离地" },
         { label: "BENCHMARK", value: "1080p Epic 100% 渲染十镜实测 33.66–45.52 FPS（21.97–29.71 ms · 显存峰值 7.65 GiB）" }
       ],
+      video: {
+        src: "assets/ue-01/forsaken-realm-30s.mp4",
+        poster: "assets/ue-01/01-harbor-fortress.jpg",
+        caption: "《遗弃之境》V3.9 实机演示精剪片（30s · 1080p 24fps）：完整串联海港残船、黄昏栈桥、绝壁孤城、村门水洼、中世纪主街、水井集市、壁炉酒馆、哥特玫瑰花窗与全景鸟瞰。"
+      },
       gallery: [
         {
           src: "assets/ue-01/01-harbor-fortress.jpg",
@@ -576,7 +581,7 @@ window.PORTFOLIO_DATA = {
         }
       ],
       outcome:
-        "《遗弃之境》V3.9 终版实现了从单村落原型到「海港—孤城—室内」一体化完整海岸关卡的跨越：不仅交付了 10 张 2880p 超采样 Hardware Lumen 与 Path Tracer 64spp 电影级实机成图，更通过自动化脚本完成 207.93 m 实走、2,358 散件零离地复扫及 DX12 Epic 十镜 33.7–45.5 FPS 稳态性能封版。"
+        "《遗弃之境》V3.9 终版实现了从单村落原型到「海港—孤城—室内」一体化完整海岸关卡的跨越：不仅交付了 30s 1080p 实机演示精剪片与 10 张 2880p 超采样 Hardware Lumen / Path Tracer 64spp 电影级成图，更通过自动化脚本完成 207.93 m 实走、2,358 散件零离地复扫及 DX12 Epic 十镜 33.7–45.5 FPS 稳态性能封版。"
     }
   ]
 };

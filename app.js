@@ -502,7 +502,7 @@
               <div class="ue-video-box">
                 ${
                   proj.video.src
-                    ? `<video controls preload="metadata" poster="${escapeHtml(proj.video.poster || proj.cover)}"><source src="${escapeHtml(proj.video.src)}" type="video/mp4" /></video>`
+                    ? `<video controls playsinline preload="metadata" poster="${escapeHtml(proj.video.poster || proj.cover)}"><source src="${escapeHtml(proj.video.src)}" type="video/mp4" /></video>`
                     : `
                   <div class="ue-video-placeholder">
                     <img src="${escapeHtml(proj.video.poster || proj.cover)}" alt="遗弃之境演示视频占位图" />
@@ -693,6 +693,7 @@
   }
 
   function closeProjectModal() {
+    els.caseBody.querySelectorAll("video").forEach((v) => v.pause());
     state.activeProjectId = null;
     els.caseModal.classList.remove("is-open");
     els.caseModal.setAttribute("aria-hidden", "true");
