@@ -1,5 +1,5 @@
 /**
- * Rowan 个人作品集核心数据配置（4 个真实 Penpot UI 项目 + Unreal Engine《遗弃之境》）
+ * Rowan 个人作品集核心数据配置（5 个真实 Penpot UI 项目 + Unreal Engine《遗弃之境》）
  * ==============================================================================
  * 所有项目图文、截图路径与个人资料均集中在此文件。
  */
@@ -19,22 +19,22 @@ window.PORTFOLIO_DATA = {
       "以光影重塑空间。"
     ],
     heroSubtitle:
-      "专注于游戏界面设计（Game UI）、高完整度移动产品界面（Mobile UI）与虚幻引擎实时场景创作（Unreal Engine）。收录 4 套系统化高保真 UI 作品与 1 部 UE5.8 实时渲染项目《遗弃之境》。",
+      "专注于游戏界面设计（Game UI）、B 端企业级 AI 工作台、高完整度移动产品界面（Mobile UI）与虚幻引擎实时场景创作（Unreal Engine）。收录 5 套系统化高保真 UI 作品与 1 部 UE5.8 实时渲染项目《遗弃之境》。",
     statement:
-      "好的数字作品既要经得起一像素一间距的近距离审视，也要在第一秒就传递出清晰的情绪与空间呼吸感。无论是高张力的 16:9 动作游戏 HUD、贴近日常生活的移动应用，还是沉浸感拉满的虚幻引擎世界，本质都是对秩序、光影与人机体验的持续打磨。",
+      "好的数字作品既要经得起一像素一间距的近距离审视，也要在第一秒就传递出清晰的情绪与空间呼吸感。无论是高张力的 16:9 动作游戏 HUD、精密可控的 B 端 AI 数据中台、贴近日常的移动应用，还是沉浸感拉满的虚幻引擎世界，本质都是对秩序、光影与人机体验的持续打磨。",
     stats: [
-      { value: "04", label: "高保真 UI 完整作品" },
+      { value: "05", label: "高保真 UI 完整作品" },
       { value: "01", label: "UE5 实时渲染项目" },
-      { value: "50+", label: "沉淀核心交互界面" }
+      { value: "60+", label: "沉淀核心交互界面" }
     ],
-    toolStack: ["Penpot", "Figma", "Unreal Engine 5.8", "UE5 UMG / CommonUI", "Hardware Lumen", "Path Tracer", "Blender 5.3", "Design System"],
+    toolStack: ["Penpot", "Figma", "B2B / AI Agent UX", "Unreal Engine 5.8", "UE5 UMG / CommonUI", "Hardware Lumen", "Blender 5.3", "Design System"],
     capabilities: [
       {
         index: "01",
         tag: "INTERFACE",
-        title: "游戏 UI & 移动端设计系统",
-        desc: "覆盖 16:9 主机/PC 动作游戏 HUD、UE5 UMG 切图落地与多赛道移动产品全流程高保真界面设计。",
-        items: ["16:9 游戏 HUD 安全区、斜切视觉语言与多状态反馈", "UE5 UMG 9-Slice 切图规范与 CommonUI 键鼠/手柄映射", "Design Token、母版组件库与复杂交易/生活场景降噪", "高完整度可交互 Web 原型与清晰克制的数据可视化"]
+        title: "游戏 UI、B 端 AI 中台与移动端设计系统",
+        desc: "覆盖 16:9 动作游戏 HUD、桌面端复杂多栏 B 端 AI 工作台与多赛道移动产品全流程高保真界面设计。",
+        items: ["16:9 游戏 HUD 安全区、UE5 UMG 9-Slice 与 CommonUI 双端映射", "1440×900 B 端复杂数据表格、人机协同审批流与 AI Copilot 架构", "Design Token、母版组件库与极端边界态（空态/限流/骨架屏）闭环", "高完整度可交互 Web 原型与清晰克制的数据可视化"]
       },
       {
         index: "02",
@@ -56,7 +56,7 @@ window.PORTFOLIO_DATA = {
         period: "2025 — 2026",
         role: "独立 UI 设计师 & Unreal Engine 创作者",
         org: "Personal Studio · Selected Works",
-        summary: "独立完成《回声频段 // ECHO: FREQUENCY》16:9 都市动作 RPG 游戏 UI 与《宠物日常管理手册》《鲜采优选》《轻燃》共四套高保真 UI 设计，并基于 Unreal Engine 5.8 打造实时渲染场景作品《遗弃之境》V3.9。"
+        summary: "独立完成《回声频段》16:9 都市动作 RPG 游戏 UI、《脉络智枢》B 端企业级 AI 数据中台及《宠物日常管理手册》《鲜采优选》《轻燃》共五套高保真 UI 设计，并基于 Unreal Engine 5.8 打造实时渲染场景作品《遗弃之境》V3.9。"
       },
       {
         period: "2025 — 2026",
@@ -79,7 +79,7 @@ window.PORTFOLIO_DATA = {
   },
 
   /**
-   * 作品清单：4 个真实 Penpot UI 作品（1 套 16:9 游戏 UI + 3 套移动产品 UI）+ 1 个 Unreal Engine 作品《遗弃之境》
+   * 作品清单：5 个真实 Penpot UI 作品（16:9 游戏 UI + B 端企业级 AI 中台 + 3 套移动产品 UI）+ 1 个 Unreal Engine 作品《遗弃之境》
    */
   projects: [
     {
@@ -227,8 +227,133 @@ window.PORTFOLIO_DATA = {
     },
 
     {
-      id: "ui-01",
+      id: "ui-05",
       number: "02",
+      category: "ui",
+      categoryLabel: "B2B AI UI",
+      categoryZh: "B 端企业级 AI 数据洞察与智能体中台",
+      isPlaceholder: false,
+      themeTint: "#2563EB",
+      title: "脉络智枢 // NEXUS AI OPS",
+      titleEn: "NEXUS AI OPS — Enterprise AI Data Intelligence & Agent Governance Platform",
+      subtitle: "面向大型零售与供应链企业的桌面端 AI 数据洞察与智能体协同中台，涵盖实时 KPI 看板、9 列复杂数据表、人机协同审批流（Human-in-the-Loop）、AI Copilot 深度归因、权限熔断治理与 3 大工程边界态。",
+      year: "2026",
+      role: "独立 B 端产品与 AI 交互设计",
+      duration: "10 张终审画板 · 18 Tokens · 18 母版",
+      platform: "Desktop Web · 1440×900",
+      tools: ["Penpot", "B2B SaaS", "AI Agent UX", "Data Table", "Design System"],
+      accentLabel: "ENTERPRISE AI · DATA & AGENT OPS",
+      cover: "assets/ui-05/06-cover.png",
+      coverCaption: "Studio Preview 总览封面：冷瓷精密企业级风格，中央展示实时指标总览看板，两侧汇集多栏数据洞察表、智能体审批流、AI 对话协控与策略权限治理。",
+      summary:
+        "《脉络智枢 // NEXUS AI OPS》是一套面向企业级零售运营的桌面端 AI 数据洞察与智能体协同中台。作品以「冷瓷精密工程感（中性表面 ≥88%、语义/AI 点缀 ≤12%）」构建严格 8px 栅格秩序，完整打通从实时异动发现、复杂多栏数据筛选、超额高风险人工兜底审批（Human-in-the-Loop）到 Copilot 深度归因与智能体权限熔断的 B 端闭环。",
+      metrics: [
+        { value: "10 张画板", label: "涵盖 5 大 1440×900 核心业务屏、3 大关键边界态、规范板与总览封面" },
+        { value: "18 Tokens", label: "语义化企业色板 + 18 个分级母版组件 + 48px 标准多栏表格解剖" },
+        { value: "HITL 闭环", label: "打通 ≤¥50 万自动放行与超额人工审批、二次审计确认与一键熔断治理" }
+      ],
+      context:
+        "企业引入 AI 智能体处理定价、风控与补货决策时，既面临复杂多栏数据的扫读效率瓶颈，又普遍担忧 AI 越权误操作；常规聊天框式 AI 缺乏可追溯数据依据、风险分流与人工兜底审计机制。",
+      goals: [
+        "建立高扫读效率的 1440×900 B 端工作台，让异常波动与高风险待办 3 秒内定位",
+        "设计「AI 自动归因 + 金额阈值分流 + 人工审批二次校验」的人机协同闭环",
+        "补齐桌面端 ⌘K 快捷流、API 限流降级、筛选空态与骨架屏等完整工程边界态"
+      ],
+      decisions: [
+        {
+          title: "精密表格与等宽数据秩序",
+          detail: "严格 8px 栅格与 48px 行高，文本左对齐、金额/偏离度/置信度等宽右对齐；配套筛选 Chip、勾选批量操作浮条与分页闭环。"
+        },
+        {
+          title: "人机协同与超额风控分流",
+          detail: "审批画布显性区分「≤¥50 万自动放行旁路」与「超额人工卡点」，右侧抽屉并排呈现变更前后毛利/日增收对比与审计二次确认。"
+        },
+        {
+          title: "可信 AI 协控与熔断治理",
+          detail: "Copilot 展开思考链并附可点击数据引用，右侧同步生成可审批预案；策略中心明示只读/读写权限、置信度滑块与一键熔断开关。"
+        }
+      ],
+      approach:
+        "以冷瓷白+钴蓝/靛蓝精密企业语言统一 228px 导航+56px 顶栏骨架，聚焦多栏等宽数字表格、金额阈值人机协同审批流、可信思考链 Copilot 与权限熔断治理。",
+      uiSpec: {
+        grid: "1440×900 Desktop Web · 228px Rail + 56px Topbar · 8px Grid / 48px Table Row",
+        typography: "Noto Sans SC UI + Inter Headings + JetBrains Mono Right-Aligned Tabular Data",
+        palette: ["#F8FAFC", "#FFFFFF", "#0F172A", "#2563EB", "#4F46E5", "#0891B2"],
+        highlights: [
+          "18 项语义 Color Tokens 与 18 个规范母版，中性背景严格 ≥88%，高风险琥珀/朱红仅作精准语义聚焦",
+          "沿工单 OPS-2026-0891 贯通全链路数据一致性（¥682,400 / 36 门店 / 124 SKU / 毛利率 18.2%→22.6%）",
+          "完整覆盖高风险二次确认弹窗、⌘K 全局命令面板及「API 限流告警 + 筛选空态 + 骨架屏加载」三合一异常态"
+        ]
+      },
+      gallery: [
+        {
+          src: "assets/ui-05/06-cover.png",
+          layout: "full",
+          title: "01 / Studio Preview — B 端企业级 AI 数据洞察中台总览封面",
+          caption: "以冷瓷精密网格为底，中央聚焦实时指标总览看板，四周汇集异动数据表、智能体审批流、AI 协控与权限治理。"
+        },
+        {
+          src: "assets/ui-05/01-dashboard.png",
+          layout: "half",
+          title: "02 / 实时指标总览看板（1440×900）",
+          caption: "4 张 KPI + 迷你折线卡、GMV 实际达成 vs AI 预测双曲线异常标注、右侧 AI 实时归因侧栏与高优先级动态队列。"
+        },
+        {
+          src: "assets/ui-05/02-datatable.png",
+          layout: "half",
+          title: "03 / 复杂多栏数据洞察表格（1440×900）",
+          caption: "多维复合筛选 Chip、勾选 3 行亮起的批量操作浮条、9 列右对齐等宽金额/偏离度/置信度条与完整分页器。"
+        },
+        {
+          src: "assets/ui-05/03-workflow.png",
+          layout: "half",
+          title: "04 / 智能体审批流与人机协同画布（1440×900）",
+          caption: "5 节点流程图含「≤¥50 万自动放行旁路」与高亮人工审批卡点，右侧决策抽屉展示变更前后指标对比与合规核查。"
+        },
+        {
+          src: "assets/ui-05/04-copilot.png",
+          layout: "half",
+          title: "05 / AI 对话协控与深度归因工作台（1440×900）",
+          caption: "左侧 OpsCopilot 展示可折叠思考链与内联 SKU 引用，右侧联动生成归因分解图、TOP 5 异常表与一键发起审批预案。"
+        },
+        {
+          src: "assets/ui-05/05-governance.png",
+          layout: "half",
+          title: "06 / 智能体策略与权限治理中心（1440×900）",
+          caption: "顶部在线率/Token 配额/人工介入率三联卡，下方 2×2 智能体卡片清晰管理放行上限、置信度阈值、读写权限与一键熔断。"
+        },
+        {
+          src: "assets/ui-05/state-a-confirm.png",
+          layout: "half",
+          title: "07 / State A — 高风险调价审批二次确认弹窗",
+          caption: "超出 ¥500,000 自动阈值时强制弹出二次校验框，明示门店/SKU/金额影响、操作人审计留痕与必填审批备注。"
+        },
+        {
+          src: "assets/ui-05/state-b-cmdk.png",
+          layout: "half",
+          title: "08 / State B — ⌘K 全局命令面板与智能体即时唤起",
+          caption: "桌面端高频键盘快捷入口，输入关键词同步分组呈现 AI 即时分析指令、匹配看板与待审批工单。"
+        },
+        {
+          src: "assets/ui-05/state-c-empty-skeleton.png",
+          layout: "half",
+          title: "09 / State C — 异常边界态（限流降级 / 筛选空态 / 骨架屏）",
+          caption: "同屏呈现顶部 API 同步延迟限流告警、禁用导出态、表格筛选无匹配结果空态引导以及右侧详情抽屉标准骨架屏。"
+        },
+        {
+          src: "assets/ui-05/00-uikit.png",
+          layout: "full",
+          title: "10 / Design System & B2B UI Kit 企业级界面规范板",
+          caption: "系统汇总 18 项语义 Color Tokens、5 级等宽数据字阶、五态按钮与筛选组件、状态/风险徽章、智能体头像及 48px 标准数据行解剖。"
+        }
+      ],
+      outcome:
+        "完整沉淀 10 张高保真 B 端终审画板、18 项语义色板与 18 个母版组件，全面验证桌面端高密度数据排版、人机协同审批闭环与异常边界态掌控能力。"
+    },
+
+    {
+      id: "ui-01",
+      number: "03",
       category: "ui",
       categoryLabel: "UI DESIGN",
       categoryZh: "移动产品 UI",
@@ -311,7 +436,7 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "ui-02",
-      number: "03",
+      number: "04",
       category: "ui",
       categoryLabel: "UI DESIGN",
       categoryZh: "生鲜零售 UI",
@@ -394,7 +519,7 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "ui-03",
-      number: "04",
+      number: "05",
       category: "ui",
       categoryLabel: "UI DESIGN",
       categoryZh: "健康数据 UI",
@@ -477,7 +602,7 @@ window.PORTFOLIO_DATA = {
 
     {
       id: "ue-01",
-      number: "05",
+      number: "06",
       category: "ue",
       categoryLabel: "UNREAL ENGINE",
       categoryZh: "虚幻引擎 5.8 场景与地编",

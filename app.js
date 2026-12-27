@@ -356,8 +356,14 @@
     const ueList = list.filter((p) => p.category === "ue");
 
     let bentoHtml = "";
-    if (uiList.length === 4) {
-      // 旗舰 16:9 游戏 UI 宽幅 + 移动端旗舰宽幅 + 2 并置双卡（12 / 12 / 6+6 零落单对称节奏）
+    if (uiList.length === 5) {
+      // 16:9 游戏 UI (12) + B 端企业级 AI 中台 (12) + 移动端旗舰 (12) + 2 并置双卡 (6+6)
+      bentoHtml += buildBentoCard(uiList[0], "wide");
+      bentoHtml += buildBentoCard(uiList[1], "wide");
+      bentoHtml += buildBentoCard(uiList[2], "wide");
+      bentoHtml += buildBentoCard(uiList[3], "half");
+      bentoHtml += buildBentoCard(uiList[4], "half");
+    } else if (uiList.length === 4) {
       bentoHtml += buildBentoCard(uiList[0], "wide");
       bentoHtml += buildBentoCard(uiList[1], "wide");
       bentoHtml += buildBentoCard(uiList[2], "half");

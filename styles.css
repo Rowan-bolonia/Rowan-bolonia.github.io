@@ -666,11 +666,11 @@ button {
   background: rgba(255, 255, 255, 0.24);
 }
 
-/* Quick Bento Strip (5 projects) */
+/* Quick Bento Strip (6 projects · crisp 3×2 desktop matrix) */
 .quick-bento-strip {
   margin-top: 18px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
